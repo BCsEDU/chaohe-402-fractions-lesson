@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=3, user-scalable=yes, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>分數｜P.116–118</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' font-weight='900' font-family='sans-serif' fill='%23ffffff'%3E9%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="hdr-top">
+          <div class="brand">
+            <span class="brand-badge">9</span>
+            <span>分數｜P.116–118</span>
+          </div>
+
+          <div class="act-pill">活動 1｜認識真分數、假分數和帶分數</div>
+
+          <div class="hdr-actions">
+            <button id="btnSfx" class="hdr-btn on" type="button" aria-pressed="true">🔊 音效</button>
+            <button
+              id="btnCheat"
+              class="hdr-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="cheatModal"
+            >
+              📋 小抄
+            </button>
+            <button id="btnFs" class="hdr-btn" type="button" aria-pressed="false">⛶ 全螢幕</button>
+          </div>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="教學分頁">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="p116_q1_1">
+            P.116 ①(1) 3個蛋糕
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p116_q1_2">
+            P.116 ①(2) 4個蛋糕
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p117_q3">
+            P.117 ①(3) 5個蛋糕
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p117_q4">
+            P.117 ①(4) 分蛋糕
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p117_q2">
+            P.117 ② 雞蛋
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p118_sort">
+            P.118 ③ 分數分類
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p118_try">
+            P.118 做做看
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quiz">
+            🏆 活動1 挑戰
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="panel-p116_q1_1" class="panel active" role="tabpanel" aria-label="P.116 ①(1) 3個蛋糕"></section>
+        <section id="panel-p116_q1_2" class="panel" role="tabpanel" aria-label="P.116 ①(2) 4個蛋糕"></section>
+        <section id="panel-p117_q3" class="panel" role="tabpanel" aria-label="P.117 ①(3) 5個蛋糕"></section>
+        <section id="panel-p117_q4" class="panel" role="tabpanel" aria-label="P.117 ①(4) 分蛋糕"></section>
+        <section id="panel-p117_q2" class="panel" role="tabpanel" aria-label="P.117 ② 雞蛋"></section>
+        <section id="panel-p118_sort" class="panel" role="tabpanel" aria-label="P.118 ③ 分數分類"></section>
+        <section id="panel-p118_try" class="panel" role="tabpanel" aria-label="P.118 做做看"></section>
+        <section id="panel-quiz" class="panel" role="tabpanel" aria-label="🏆 活動1 挑戰"></section>
+      </main>
+    </div>
+
+    <!-- 📋 小抄彈窗 -->
+    <div
+      id="cheatModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cheatModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-card cheat-modal-card">
+        <div class="modal-head">
+          <div class="modal-title-wrap">
+            <span class="modal-badge">📋 重點小抄</span>
+            <h2 id="cheatModalTitle" class="modal-title">分數核心概念與三類分數整理</h2>
+          </div>
+          <button id="btnCloseCheat" class="btn btn-outline modal-close" type="button" aria-label="關閉小抄">
+            ✕ 關閉
+          </button>
+        </div>
+        <div id="cheatModalBody" class="cheat-body"></div>
+      </div>
+    </div>
+
+    <!-- 非阻塞浮動提示 -->
+    <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app-core.js"></script>
+    <script src="panel-p116-117.js"></script>
+    <script src="panel-p118-quiz.js"></script>
+    <script>
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          window.FractionApp.init();
+        });
+      } else {
+        window.FractionApp.init();
+      }
+    </script>
+  </body>
+</html>
