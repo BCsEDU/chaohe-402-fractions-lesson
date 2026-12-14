@@ -1,22 +1,47 @@
 (() => {
   "use strict";
 
-  const TAB_ORDER = [
-    "p116_q1_1",
-    "p116_q1_2",
-    "p117_q3",
-    "p117_q4",
-    "p117_q2",
-    "p118_sort",
-    "p118_try",
-    "quiz",
-  ];
+  const ACT_TABS = {
+    1: [
+      "p116_q1_1",
+      "p116_q1_2",
+      "p117_q3",
+      "p117_q4",
+      "p117_q2",
+      "p118_sort",
+      "p118_try",
+      "quiz",
+    ],
+    2: [
+      "p119_q1_1",
+      "p119_q1_2",
+      "p119_q2",
+      "p120_q3",
+      "p121_q4",
+      "p121_q5",
+      "a2_quiz",
+    ],
+  };
+
+  const TAB_ACTIVITY = {};
+  Object.entries(ACT_TABS).forEach(([act, tabs]) => {
+    tabs.forEach((tabId) => {
+      TAB_ACTIVITY[tabId] = Number(act);
+    });
+  });
+
+  const TAB_ORDER = [...ACT_TABS[1], ...ACT_TABS[2]];
 
   const state = {
     initialized: false,
     sfxOn: true,
     cheatOpen: false,
+    activity: 1,
     activeTab: "p116_q1_1",
+    lastTabByAct: {
+      1: "p116_q1_1",
+      2: "p119_q1_1",
+    },
   };
 
   const panels = new Map();
@@ -280,6 +305,7 @@
     const body = document.getElementById("cheatModalBody");
     if (!body) return;
     body.innerHTML = `
+      <div class="cheat-section-title">📘 活動 1｜認識真分數、假分數和帶分數（P.116–118）</div>
       <div class="cheat-hero-grid">
         <div class="cheat-concept-card">
           <span class="cheat-label">1. 核心概念</span>
@@ -367,6 +393,43 @@
           </div>
         </article>
       </div>
+
+      <div class="cheat-section-title">📗 活動 2｜假分數、帶分數換算與比大小（P.119–121）</div>
+      <div class="cheat-a2-grid">
+        <article class="cheat-a2-card">
+          <h3>① 整數／帶分數換假分數</h3>
+          <p class="cheat-a2-rule"><span class="kw">分母 × 整數 ＋ 分子</span> 放分子，<strong>分母不變</strong>。</p>
+          <div class="cheat-a2-ex">
+            ${mixedHTML(2, 3, 4)}
+            <span>＝</span>
+            ${fracHTML("4×2＋3", 4)}
+            <span>＝</span>
+            ${fracHTML(11, 4)}
+          </div>
+        </article>
+
+        <article class="cheat-a2-card">
+          <h3>② 假分數換整數或帶分數</h3>
+          <p class="cheat-a2-rule"><span class="kw">分子 ÷ 分母 ＝ 商 … 餘數</span>（商是整數，餘數是新分子，分母不變）。</p>
+          <div class="cheat-a2-ex">
+            ${fracHTML(11, 4)}
+            <span>：11 ÷ 4 ＝ 2 … 3 →</span>
+            ${mixedHTML(2, 3, 4)}
+          </div>
+        </article>
+
+        <article class="cheat-a2-card">
+          <h3>③ 同分母比大小</h3>
+          <p class="cheat-a2-rule"><strong>帶對帶</strong>先比整數；<strong>帶對假</strong>先換成同一種再比。</p>
+          <div class="cheat-a2-ex">
+            ${mixedHTML(2, 5, 8)}
+            <span>＝</span>
+            ${fracHTML(21, 8)}
+            <span>＞</span>
+            ${fracHTML(19, 8)}
+          </div>
+        </article>
+      </div>
     `;
   }
 
@@ -391,12 +454,23 @@
     const targetPanel = document.getElementById(`panel-${tabId}`);
     if (!targetPanel) return;
 
+    const act = TAB_ACTIVITY[tabId] || 1;
     audioPlayer.stop();
     if (state.cheatOpen) setCheatOpen(false);
+    state.activity = act;
+    state.lastTabByAct[act] = tabId;
     state.activeTab = tabId;
 
+    document.querySelectorAll("[data-act-btn]").forEach((btn) => {
+      const isAct = Number(btn.getAttribute("data-act-btn")) === act;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+
     document.querySelectorAll(".tab-btn").forEach((btn) => {
+      const bAct = Number(btn.getAttribute("data-act") || 1);
       const isTarget = btn.getAttribute("data-tab") === tabId;
+      btn.classList.toggle("hidden-act", bAct !== act);
       btn.classList.toggle("active", isTarget);
       btn.setAttribute("aria-selected", isTarget ? "true" : "false");
     });
@@ -408,6 +482,15 @@
     if (window.scrollY > 90) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+  }
+
+  function switchActivity(act) {
+    const actNum = ACT_TABS[Number(act)] ? Number(act) : 1;
+    const targetTab =
+      state.lastTabByAct[actNum] ||
+      (ACT_TABS[actNum] && ACT_TABS[actNum][0]) ||
+      "p116_q1_1";
+    switchTab(targetTab);
   }
 
   function renderPanelById(id) {
@@ -469,6 +552,18 @@
     state.initialized = true;
 
     renderCheatSheet();
+
+    // 活動切換按鈕
+    document.querySelectorAll("[data-act-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = Number(btn.getAttribute("data-act-btn"));
+        if (!ACT_TABS[act]) return;
+        playSfx("tap");
+        if (state.activity !== act) {
+          switchActivity(act);
+        }
+      });
+    });
 
     // 分頁按鈕切換
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -563,15 +658,32 @@
 
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
 
-      const idx = TAB_ORDER.indexOf(state.activeTab);
+      const actTabs = ACT_TABS[state.activity] || ACT_TABS[1];
+      const idx = actTabs.indexOf(state.activeTab);
       if (idx === -1) return;
       const nextIdx = e.key === "ArrowRight" ? idx + 1 : idx - 1;
-      if (nextIdx < 0 || nextIdx >= TAB_ORDER.length) return;
+      if (nextIdx < 0 || nextIdx >= actTabs.length) return;
 
       e.preventDefault();
       playSfx("tap");
-      switchTab(TAB_ORDER[nextIdx]);
+      switchTab(actTabs[nextIdx]);
     });
+
+    // 支援 URL ?act=2 或 ?tab=... 跳轉
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      const qTab = params.get("tab");
+      const qAct = Number(params.get("act"));
+      if (qTab && TAB_ACTIVITY[qTab]) {
+        switchTab(qTab);
+      } else if (qAct && ACT_TABS[qAct]) {
+        switchActivity(qAct);
+      } else {
+        switchTab(state.activeTab);
+      }
+    } catch (_) {
+      switchTab(state.activeTab);
+    }
 
     // 渲染所有已註冊的分頁模組
     TAB_ORDER.forEach((id) => renderPanelById(id));
@@ -588,5 +700,6 @@
     playSfx,
     showToast,
     switchTab,
+    switchActivity,
   };
 })();

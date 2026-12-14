@@ -8,7 +8,7 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>分數｜P.116–118</title>
+    <title>分數｜P.116–121</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -22,10 +22,31 @@
         <div class="hdr-top">
           <div class="brand">
             <span class="brand-badge">9</span>
-            <span>分數｜P.116–118</span>
+            <span>分數｜P.116–121</span>
           </div>
 
-          <div class="act-pill">活動 1｜認識真分數、假分數和帶分數</div>
+          <div class="act-switch" role="tablist" aria-label="活動切換">
+            <button
+              id="actBtn1"
+              class="act-switch-btn active"
+              type="button"
+              role="tab"
+              data-act-btn="1"
+              aria-selected="true"
+            >
+              活動 1｜P.116–118
+            </button>
+            <button
+              id="actBtn2"
+              class="act-switch-btn"
+              type="button"
+              role="tab"
+              data-act-btn="2"
+              aria-selected="false"
+            >
+              活動 2｜P.119–121
+            </button>
+          </div>
 
           <div class="hdr-actions">
             <button id="btnSfx" class="hdr-btn on" type="button" aria-pressed="true">🔊 音效</button>
@@ -43,29 +64,51 @@
         </div>
 
         <nav class="tabs" role="tablist" aria-label="教學分頁">
-          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="p116_q1_1">
+          <button class="tab-btn active" type="button" role="tab" data-act="1" aria-selected="true" data-tab="p116_q1_1">
             P.116 ①(1) 3個蛋糕
           </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p116_q1_2">
+          <button class="tab-btn" type="button" role="tab" data-act="1" aria-selected="false" data-tab="p116_q1_2">
             P.116 ①(2) 4個蛋糕
           </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p117_q3">
+          <button class="tab-btn" type="button" role="tab" data-act="1" aria-selected="false" data-tab="p117_q3">
             P.117 ①(3) 5個蛋糕
           </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p117_q4">
+          <button class="tab-btn" type="button" role="tab" data-act="1" aria-selected="false" data-tab="p117_q4">
             P.117 ①(4) 分蛋糕
           </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p117_q2">
+          <button class="tab-btn" type="button" role="tab" data-act="1" aria-selected="false" data-tab="p117_q2">
             P.117 ② 雞蛋
           </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p118_sort">
+          <button class="tab-btn" type="button" role="tab" data-act="1" aria-selected="false" data-tab="p118_sort">
             P.118 ③ 分數分類
           </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="p118_try">
+          <button class="tab-btn" type="button" role="tab" data-act="1" aria-selected="false" data-tab="p118_try">
             P.118 做做看
           </button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quiz">
+          <button class="tab-btn" type="button" role="tab" data-act="1" aria-selected="false" data-tab="quiz">
             🏆 活動1 挑戰
+          </button>
+
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="2" aria-selected="false" data-tab="p119_q1_1">
+            P.119 ①(1) 整數換假分數
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="2" aria-selected="false" data-tab="p119_q1_2">
+            P.119 ①(2) 帶分數換假分數
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="2" aria-selected="false" data-tab="p119_q2">
+            P.119 ② 塗色與做做看
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="2" aria-selected="false" data-tab="p120_q3">
+            P.120 ③ 假分數換算
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="2" aria-selected="false" data-tab="p121_q4">
+            P.121 ④ 粉蠟筆比大小
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="2" aria-selected="false" data-tab="p121_q5">
+            P.121 ⑤ 繩子比大小
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="2" aria-selected="false" data-tab="a2_quiz">
+            🏆 活動2 挑戰
           </button>
         </nav>
       </header>
@@ -79,6 +122,14 @@
         <section id="panel-p118_sort" class="panel" role="tabpanel" aria-label="P.118 ③ 分數分類"></section>
         <section id="panel-p118_try" class="panel" role="tabpanel" aria-label="P.118 做做看"></section>
         <section id="panel-quiz" class="panel" role="tabpanel" aria-label="🏆 活動1 挑戰"></section>
+
+        <section id="panel-p119_q1_1" class="panel" role="tabpanel" aria-label="P.119 ①(1) 整數換假分數"></section>
+        <section id="panel-p119_q1_2" class="panel" role="tabpanel" aria-label="P.119 ①(2) 帶分數換假分數"></section>
+        <section id="panel-p119_q2" class="panel" role="tabpanel" aria-label="P.119 ② 塗色與做做看"></section>
+        <section id="panel-p120_q3" class="panel" role="tabpanel" aria-label="P.120 ③ 假分數換算"></section>
+        <section id="panel-p121_q4" class="panel" role="tabpanel" aria-label="P.121 ④ 粉蠟筆比大小"></section>
+        <section id="panel-p121_q5" class="panel" role="tabpanel" aria-label="P.121 ⑤ 繩子比大小"></section>
+        <section id="panel-a2_quiz" class="panel" role="tabpanel" aria-label="🏆 活動2 挑戰"></section>
       </main>
     </div>
 
@@ -111,6 +162,8 @@
     <script src="app-core.js"></script>
     <script src="panel-p116-117.js"></script>
     <script src="panel-p118-quiz.js"></script>
+    <script src="panel-p119-120.js"></script>
+    <script src="panel-p121-quiz.js"></script>
     <script>
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
