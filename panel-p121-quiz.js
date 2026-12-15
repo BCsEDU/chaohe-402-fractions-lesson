@@ -88,7 +88,7 @@
         gap: 8px;
       }
 
-      /* ④ 粉蠟筆對照舞台 */
+      /* ④ 粉蠟筆：上下並列（圖形在上 → 分數對照在下） */
       .p121-crayon-stage {
         background: var(--surface);
         border: 2px solid var(--border);
@@ -100,15 +100,21 @@
         gap: 10px;
       }
 
-      .p121-crayon-row {
+      .p121-person-card {
+        background: #fffdf9;
+        border: 2px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .p121-person-top {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
         gap: 12px;
-        padding: 8px 10px;
-        border-radius: 14px;
-        background: #fffdf9;
-        border: 1.5px solid #e2e8f0;
       }
 
       .p121-person-pill {
@@ -131,26 +137,30 @@
       }
 
       .p121-crayon-svg {
-        flex: 1 1 360px;
+        flex: 1 1 320px;
         min-width: 0;
       }
 
       .p121-crayon-svg svg {
         width: 100%;
-        max-width: 640px;
+        max-width: 560px;
         height: auto;
         display: block;
       }
 
-      .p121-qty-tag {
-        font-size: clamp(20px, 2vw, 24px);
-        font-weight: 900;
-        color: #1e293b;
-        white-space: nowrap;
-        padding: 4px 10px;
+      .p121-person-eq {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 6px 12px;
         border-radius: 12px;
-        background: #f8fafc;
-        border: 1.5px solid #cbd5e1;
+        background: #eef8e6;
+        border: 1.5px solid #c5e1a5;
+        font-size: clamp(19px, 1.9vw, 22px);
+        font-weight: 900;
+        color: #0f172a;
       }
 
       .p121-dotted-sep {
@@ -218,23 +228,40 @@
         padding: 10px 14px;
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        min-height: 126px;
+        align-items: center;
+        justify-content: center;
+        min-height: 144px;
+      }
+
+      .p121-eq-stack {
+        font-size: clamp(19px, 1.85vw, 22px);
+        font-weight: 900;
+        color: #1e293b;
         justify-content: center;
       }
 
-      .p121-step-line {
-        font-size: clamp(18px, 1.8vw, 21px);
-        font-weight: 900;
-        color: #1e293b;
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 4px;
+      .p121-final-txt {
+        color: #dc2626;
       }
 
-      .p121-step-line.final {
-        color: #dc2626;
+      .p121-whole-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        font-weight: 900;
+      }
+
+      .p121-mul-note {
+        font-size: 13px;
+        font-weight: 900;
+        color: #c2410c;
+        background: #fff7ed;
+        border: 1.5px solid #fdba74;
+        border-radius: 8px;
+        padding: 2px 8px;
+        white-space: nowrap;
+        line-height: 1.35;
       }
 
       .p121-step-placeholder {
@@ -282,12 +309,10 @@
       }
 
       .p121-cmp-expr {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
         font-size: clamp(20px, 2.1vw, 25px);
         font-weight: 900;
         color: #0f172a;
+        justify-content: flex-start;
       }
 
       .p121-subnum {
@@ -306,8 +331,8 @@
       }
 
       .p121-sym-box {
-        min-width: 52px;
-        min-height: 48px;
+        min-width: 50px;
+        height: 48px;
         padding: 4px 10px;
         border-radius: 12px;
         border: 2.5px solid #2563eb;
@@ -319,6 +344,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        line-height: 1;
       }
 
       .p121-sym-box.empty {
@@ -356,12 +382,16 @@
       .p121-cmp-hint {
         font-size: 15.5px;
         font-weight: 800;
-        line-height: 1.6;
+        line-height: 1.65;
         color: #334155;
         padding: 6px 10px;
         border-radius: 10px;
         background: rgba(255, 255, 255, 0.85);
         border: 1.5px solid #cbd5e1;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
       }
 
       .p121-try-badge {
@@ -443,6 +473,12 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
+      }
+
+      @media (max-width: 860px) {
+        .p121-strat-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       @media (max-width: 780px) {
@@ -551,29 +587,51 @@
         </section>
 
         <section class="p121-crayon-stage">
-          <div class="p121-crayon-row">
-            <span class="p121-person-pill">哥哥</span>
-            <div class="p121-crayon-svg">
-              ${buildCrayonRowSVG(1, 11, state.compareWhole, "哥哥有 1 整盒又 11 枝粉蠟筆")}
+          <div class="p121-person-card">
+            <div class="p121-person-top">
+              <span class="p121-person-pill">哥哥</span>
+              <div class="p121-crayon-svg">
+                ${buildCrayonRowSVG(1, 11, state.compareWhole, "哥哥有 1 整盒又 11 枝粉蠟筆")}
+              </div>
             </div>
-            <span class="p121-qty-tag">${mixedHTML(1, 11, 12)} 盒</span>
+            <div class="p121-person-eq">
+              <span class="eq-line">
+                <span class="c-whole">1 整盒</span>
+                <span class="eq-op">＋</span>
+                <span class="c-rem">11 枝</span>
+                <span class="eq-op">＝</span>
+                ${mixedHTML(1, 11, 12)}
+                <span>盒</span>
+              </span>
+            </div>
           </div>
 
           <hr class="p121-dotted-sep" />
 
-          <div class="p121-crayon-row">
-            <span class="p121-person-pill sis">妹妹</span>
-            <div class="p121-crayon-svg">
-              ${buildCrayonRowSVG(2, 1, state.compareWhole, "妹妹有 2 整盒又 1 枝粉蠟筆")}
+          <div class="p121-person-card">
+            <div class="p121-person-top">
+              <span class="p121-person-pill sis">妹妹</span>
+              <div class="p121-crayon-svg">
+                ${buildCrayonRowSVG(2, 1, state.compareWhole, "妹妹有 2 整盒又 1 枝粉蠟筆")}
+              </div>
             </div>
-            <span class="p121-qty-tag">${mixedHTML(2, 1, 12)} 盒</span>
+            <div class="p121-person-eq">
+              <span class="eq-line">
+                <span class="c-whole">2 整盒</span>
+                <span class="eq-op">＋</span>
+                <span class="c-rem">1 枝</span>
+                <span class="eq-op">＝</span>
+                ${mixedHTML(2, 1, 12)}
+                <span>盒</span>
+              </span>
+            </div>
           </div>
 
           ${
             state.compareWhole
               ? `
                 <div class="feedback-box info">
-                  💡 先比較整盒的粉蠟筆：妹妹有 <strong>2 整盒</strong>，哥哥只有 <strong>1 整盒</strong>，2 盒比 1 盒多，所以不用再看散裝就知道誰比較多！
+                  💡 先比較整盒的粉蠟筆：妹妹有 <span class="c-whole">2 整盒</span>，哥哥只有 <span class="c-whole">1 整盒</span>，2 盒比 1 盒多，所以不用再看散裝就知道誰比較多！
                 </div>
               `
               : ""
@@ -583,7 +641,11 @@
             state.showAns
               ? `
                 <div class="p121-ans-strip">
-                  <span>${mixedHTML(2, 1, 12, "frac-lg")} ＞ ${mixedHTML(1, 11, 12, "frac-lg")}</span>
+                  <span class="eq-line">
+                    ${mixedHTML(2, 1, 12, "frac-lg")}
+                    <span class="eq-op">＞</span>
+                    ${mixedHTML(1, 11, 12, "frac-lg")}
+                  </span>
                   <span>答：妹妹的粉蠟筆比較多</span>
                 </div>
               `
@@ -636,7 +698,6 @@
    * 2. 分頁 p121_q5：課本 P.121 ⑤ 繩子比大小 ＋ 做做看 4 題
    * ======================================================= */
   function buildRopesSVG() {
-    // 0 ~ 3 公尺，每公尺 8 等分（1 公尺 = 200px，1/8 = 25px）
     const ox = 86;
     const unitW = 200;
     const stepW = unitW / 8;
@@ -654,13 +715,11 @@
       }
     }
 
-    // 紅繩：21/8 = 21 * 25 = 525px
     const redSegs = Array.from({ length: 21 }, (_, i) => {
       const x = ox + i * stepW;
       return `<rect x="${x}" y="36" width="${stepW}" height="24" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4"/>`;
     }).join("");
 
-    // 藍繩：19/8 = 19 * 25 = 475px
     const blueSegs = Array.from({ length: 19 }, (_, i) => {
       const x = ox + i * stepW;
       return `<rect x="${x}" y="76" width="${stepW}" height="24" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>`;
@@ -687,7 +746,7 @@
         leftHTML: fracHTML(21, 11),
         rightHTML: fracHTML(15, 11),
         ans: "＞",
-        hintHTML: `分母都是 11，直接比分子：21 ＞ 15，所以 ${fracHTML(21, 11)} ＞ ${fracHTML(15, 11)}。`,
+        hintHTML: `分母都是 11，直接比分子：21 ＞ 15，所以 <span class="eq-line">${fracHTML(21, 11)} <span class="eq-op">＞</span> ${fracHTML(15, 11)}</span>。`,
       },
       {
         id: "t2",
@@ -695,15 +754,15 @@
         leftHTML: mixedHTML(3, 2, 5),
         rightHTML: mixedHTML(4, 1, 5),
         ans: "＜",
-        hintHTML: `兩個都是帶分數，先比整數部分：3 ＜ 4，所以 ${mixedHTML(3, 2, 5)} ＜ ${mixedHTML(4, 1, 5)}。`,
+        hintHTML: `兩個都是帶分數，先比整數：3 ＜ 4，所以 <span class="eq-line">${mixedHTML(3, 2, 5)} <span class="eq-op">＜</span> ${mixedHTML(4, 1, 5)}</span>。`,
       },
       {
         id: "t3",
         num: "3",
         leftHTML: fracHTML(15, 3),
-        rightHTML: "3",
+        rightHTML: `<span class="p121-whole-num">3</span>`,
         ans: "＞",
-        hintHTML: `先把假分數換成整數：${fracHTML(15, 3)} ＝ 15 ÷ 3 ＝ 5，因為 5 ＞ 3，所以 ${fracHTML(15, 3)} ＞ 3。`,
+        hintHTML: `換成整數：<span class="eq-line">${fracHTML(15, 3)} <span class="eq-op">＝</span> <span class="p121-whole-num">5</span></span>，5 ＞ 3，所以 <span class="eq-line">${fracHTML(15, 3)} <span class="eq-op">＞</span> <span class="p121-whole-num">3</span></span>。`,
       },
       {
         id: "t4",
@@ -711,7 +770,7 @@
         leftHTML: mixedHTML(5, 2, 3),
         rightHTML: fracHTML(17, 3),
         ans: "＝",
-        hintHTML: `換成同一種來比較：${mixedHTML(5, 2, 3)} ＝ ${fracHTML(17, 3)}（3×5＋2＝17），兩邊一樣大！`,
+        hintHTML: `換成同一種：<span class="eq-line">${mixedHTML(5, 2, 3)} <span class="eq-op">＝</span> ${fracHTML(17, 3)}</span>（3×5＋2＝17），兩邊一樣大！`,
       },
     ];
 
@@ -728,25 +787,47 @@
     };
 
     function renderQ5Sub() {
-      const leftLines = [
-        `${mixedHTML(2, 5, 8)} ＝ ${fracHTML(21, 8)}`,
-        `${fracHTML(19, 8)} ＜ ${fracHTML(21, 8)}`,
-        `所以 ${fracHTML(19, 8)} ＜ ${mixedHTML(2, 5, 8)}`,
-      ];
-      const rightLines = [
-        `${fracHTML(19, 8)} ＝ ${mixedHTML(2, 3, 8)}`,
-        `${mixedHTML(2, 3, 8)} ＜ ${mixedHTML(2, 5, 8)}`,
-        `所以 ${fracHTML(19, 8)} ＜ ${mixedHTML(2, 5, 8)}`,
+      const leftRows = [
+        `
+          <span class="eq-l">${mixedHTML(2, 5, 8)}</span>
+          <span class="eq-m eq-op">＝</span>
+          <span class="eq-r">${fracHTML(21, 8)} <span class="p121-mul-note">1 公尺 8 份 × 2 ＋ 5 ＝ 21 份</span></span>
+        `,
+        `
+          <span class="eq-l">${fracHTML(19, 8)}</span>
+          <span class="eq-m eq-op">＜</span>
+          <span class="eq-r">${fracHTML(21, 8)}</span>
+        `,
+        `
+          <span class="eq-l p121-final-txt"><span>所以</span> ${fracHTML(19, 8)}</span>
+          <span class="eq-m eq-op p121-final-txt">＜</span>
+          <span class="eq-r p121-final-txt">${mixedHTML(2, 5, 8)}</span>
+        `,
       ];
 
-      const renderStepLines = (lines, count) => {
+      const rightRows = [
+        `
+          <span class="eq-l">${fracHTML(19, 8)}</span>
+          <span class="eq-m eq-op">＝</span>
+          <span class="eq-r">${mixedHTML(2, 3, 8)}</span>
+        `,
+        `
+          <span class="eq-l">${mixedHTML(2, 3, 8)}</span>
+          <span class="eq-m eq-op">＜</span>
+          <span class="eq-r">${mixedHTML(2, 5, 8)}</span>
+        `,
+        `
+          <span class="eq-l p121-final-txt"><span>所以</span> ${fracHTML(19, 8)}</span>
+          <span class="eq-m eq-op p121-final-txt">＜</span>
+          <span class="eq-r p121-final-txt">${mixedHTML(2, 5, 8)}</span>
+        `,
+      ];
+
+      const renderStack = (rows, count) => {
         if (count === 0) {
           return `<div class="p121-step-placeholder">點擊「👉 下一步」或此框逐步展開推導</div>`;
         }
-        return lines
-          .slice(0, count)
-          .map((line, i) => `<div class="p121-step-line ${i === 2 ? "final" : ""}">${line}</div>`)
-          .join("");
+        return `<div class="eq-stack p121-eq-stack">${rows.slice(0, count).join("")}</div>`;
       };
 
       return `
@@ -769,7 +850,7 @@
           <div class="p121-rope-svg-box">${buildRopesSVG()}</div>
         </section>
 
-        <div class="tb-grid-2">
+        <div class="tb-grid-2 p121-strat-grid">
           <div class="tb-box">
             <div class="p121-strat-head">
               <div class="p121-strat-bubble">👦 我把帶分數換成假分數，再比較。</div>
@@ -778,7 +859,7 @@
               </button>
             </div>
             <div class="p121-steps-box" data-q5-act="step-left" style="cursor:pointer;">
-              ${renderStepLines(leftLines, state.leftStep)}
+              ${renderStack(leftRows, state.leftStep)}
             </div>
           </div>
 
@@ -790,7 +871,7 @@
               </button>
             </div>
             <div class="p121-steps-box" data-q5-act="step-right" style="cursor:pointer;">
-              ${renderStepLines(rightLines, state.rightStep)}
+              ${renderStack(rightRows, state.rightStep)}
             </div>
           </div>
         </div>
@@ -799,7 +880,7 @@
           <div>
             ${
               state.showAns
-                ? `<span class="hl-pink" style="font-size:21px;">答：藍繩比較短（${fracHTML(19, 8)} ＜ ${mixedHTML(2, 5, 8)}）</span>`
+                ? `<span class="hl-pink" style="font-size:20px;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">答：藍繩比較短（<span class="eq-line">${fracHTML(19, 8)} <span class="eq-op">＜</span> ${mixedHTML(2, 5, 8)}</span>）</span>`
                 : `<span style="font-size:16px;font-weight:800;color:#475569;">帶分數和假分數比大小：換成同一種分數再比較！</span>`
             }
           </div>
@@ -821,18 +902,18 @@
         return `
           <article class="p121-cmp-card ${st}">
             <div class="p121-cmp-row">
-              <div class="p121-cmp-expr">
+              <div class="p121-cmp-expr eq-line">
                 <span class="p121-subnum">${item.num}</span>
-                <span>${item.leftHTML}</span>
+                ${item.leftHTML}
                 <button
                   type="button"
-                  class="p121-sym-box ${val ? "" : "empty"}"
+                  class="p121-sym-box eq-op ${val ? "" : "empty"}"
                   data-cmp-cycle="${item.id}"
                   aria-label="第 ${item.num} 題比較符號，目前 ${val || "空白"}"
                 >
                   ${val || "□"}
                 </button>
-                <span>${item.rightHTML}</span>
+                ${item.rightHTML}
               </div>
 
               <div class="p121-sym-picks">
@@ -853,7 +934,7 @@
 
             ${
               showHint
-                ? `<div class="p121-cmp-hint">${st === "ok" ? "✅ 答對了！" : st === "bad" ? "❌ 再想想：" : "💡 "} ${item.hintHTML}</div>`
+                ? `<div class="p121-cmp-hint"><span>${st === "ok" ? "✅ 答對了！" : st === "bad" ? "❌ 再想想：" : "💡"}</span> ${item.hintHTML}</div>`
                 : ""
             }
           </article>
@@ -1031,7 +1112,7 @@
           { html: "6", correct: false },
           { html: "5", correct: false },
         ],
-        explainHTML: `1 ＝ ${fracHTML(6, 6)}，5 是 5 個 ${fracHTML(6, 6)}，6 × 5 ＝ 30，所以 5 ＝ ${fracHTML(30, 6)}，分子應該是 30！`,
+        explainHTML: `<span class="eq-line"><span>1</span> <span class="eq-op">＝</span> ${fracHTML(6, 6)}</span>，5 是 5 個 ${fracHTML(6, 6)}，6 × 5 ＝ 30，所以 <span class="eq-line"><span>5</span> <span class="eq-op">＝</span> ${fracHTML(30, 6)}</span>，分子應該是 30！`,
       },
       {
         audioId: "a2_quiz_2",
@@ -1043,7 +1124,7 @@
           { html: fracHTML(32, 5), correct: false },
           { html: fracHTML(10, 5), correct: false },
         ],
-        explainHTML: `3 是 ${fracHTML(15, 5)}（5 × 3 ＝ 15 個 ${fracHTML(1, 5)}），加上 ${fracHTML(2, 5)} 一共是 17 個 ${fracHTML(1, 5)}，所以是 ${fracHTML(17, 5)}！`,
+        explainHTML: `<span class="eq-line"><span>3</span> <span class="eq-op">＝</span> ${fracHTML(15, 5)}</span>（5 × 3 ＝ 15 個 ${fracHTML(1, 5)}），加上 ${fracHTML(2, 5)} 一共是 17 個 ${fracHTML(1, 5)}，所以是 ${fracHTML(17, 5)}！`,
       },
       {
         audioId: "a2_quiz_3",
@@ -1073,11 +1154,11 @@
         fallbackText: "活動二挑戰第五題。比較三又三分之一和三分之十的大小，哪一個關係是正確的？",
         titleHTML: `比較 ${mixedHTML(3, 1, 3)} 和 ${fracHTML(10, 3)} 的大小，哪一個關係是正確的？`,
         options: [
-          { html: `${mixedHTML(3, 1, 3)} ＞ ${fracHTML(10, 3)}`, correct: false },
-          { html: `${mixedHTML(3, 1, 3)} ＝ ${fracHTML(10, 3)}`, correct: true },
-          { html: `${mixedHTML(3, 1, 3)} ＜ ${fracHTML(10, 3)}`, correct: false },
+          { html: `<span class="eq-line">${mixedHTML(3, 1, 3)} <span class="eq-op">＞</span> ${fracHTML(10, 3)}</span>`, correct: false },
+          { html: `<span class="eq-line">${mixedHTML(3, 1, 3)} <span class="eq-op">＝</span> ${fracHTML(10, 3)}</span>`, correct: true },
+          { html: `<span class="eq-line">${mixedHTML(3, 1, 3)} <span class="eq-op">＜</span> ${fracHTML(10, 3)}</span>`, correct: false },
         ],
-        explainHTML: `換成同一種分數再比較：${mixedHTML(3, 1, 3)} ＝ ${fracHTML(10, 3)}（3×3＋1＝10），所以兩邊一樣大！`,
+        explainHTML: `換成同一種分數再比較：<span class="eq-line">${mixedHTML(3, 1, 3)} <span class="eq-op">＝</span> ${fracHTML(10, 3)}</span>（3×3＋1＝10），所以兩邊一樣大！`,
       },
       {
         audioId: "a2_quiz_6",
@@ -1086,10 +1167,10 @@
         options: [
           { html: "夠，因為 8＋4＝12 且 40＞12", correct: false },
           { html: "一樣長，因為分子都有 4", correct: false },
-          { html: `不夠，因為 ${fracHTML(40, 6)} ＝ ${mixedHTML(6, 4, 6)} ＜ ${mixedHTML(8, 4, 6)}`, correct: true },
+          { html: `不夠，因為 <span class="eq-line">${fracHTML(40, 6)} <span class="eq-op">＝</span> ${mixedHTML(6, 4, 6)} <span class="eq-op">＜</span> ${mixedHTML(8, 4, 6)}</span>`, correct: true },
           { html: "不夠，因為 40＜48", correct: false },
         ],
-        explainHTML: `帶分數和假分數要換成同一種再比較，不可以把整數和分子直接相加！40 ÷ 6 ＝ 6 … 4，所以 ${fracHTML(40, 6)} ＝ ${mixedHTML(6, 4, 6)} ＜ ${mixedHTML(8, 4, 6)}，鐵線不夠長！`,
+        explainHTML: `帶分數和假分數要換成同一種再比較，不可以把整數和分子直接相加！40 ÷ 6 ＝ 6 … 4，所以 <span class="eq-line">${fracHTML(40, 6)} <span class="eq-op">＝</span> ${mixedHTML(6, 4, 6)} <span class="eq-op">＜</span> ${mixedHTML(8, 4, 6)}</span>，鐵線不夠長！`,
       },
     ];
 

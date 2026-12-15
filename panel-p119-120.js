@@ -25,73 +25,116 @@
         box-sizing: border-box;
       }
 
-      .p119-stage {
-        flex: 1;
+      /* 上下並列：上方圖形區 → 正下方算式區 */
+      .p119-v-visual {
         background: #ffffff;
         border: 1.5px solid #dcedc8;
         border-radius: 12px;
-        padding: 10px 12px;
+        padding: 10px 14px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        min-height: 184px;
+        gap: 8px;
+        width: 100%;
       }
 
-      .p119-tb-text {
-        font-size: clamp(17px, 1.8vw, 19.5px);
-        font-weight: 800;
-        line-height: 1.75;
-        color: #1e293b;
-        padding: 2px 4px;
+      .p119-v-formula {
+        background: #ffffff;
+        border: 2px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .p119-whole-box {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 2.5px dashed #fb923c;
+        border-radius: 14px;
+        background: #fffaf5;
+      }
+
+      .p119-rem-box {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 2.5px dashed #4ade80;
+        border-radius: 14px;
+        background: #f7fee7;
       }
 
       .p119-pancake-row {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 14px;
       }
 
-      .p119-formula-box {
+      .p119-cake-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .p119-formula-row {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 8px;
-        font-size: clamp(22px, 2.4vw, 28px);
+        gap: 14px;
+        font-size: clamp(22px, 2.3vw, 27px);
         font-weight: 900;
         color: #0f172a;
-        padding: 8px 10px;
       }
 
-      .p119-ann-frac {
-        display: inline-flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2px;
-        vertical-align: middle;
-      }
-
-      .p119-mul-tag {
-        font-size: 15px;
-        font-weight: 900;
-        color: #15803d;
-        background: #dcfce7;
-        border: 1.5px solid #86efac;
-        border-radius: 8px;
-        padding: 2px 8px;
-        line-height: 1.2;
+      .p119-formula-row .f-num,
+      .p119-formula-row .f-den {
         white-space: nowrap;
       }
 
-      .p119-mul-tag.active {
+      .p119-num-op {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        line-height: 1;
+        padding: 0 2px;
+      }
+
+      .p119-qmark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 7px;
+        padding: 1px 7px;
+        border: 1.5px dashed #94a3b8;
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 900;
+        line-height: 1.1;
+      }
+
+      .p119-hl-step {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
         background: #fef08a;
-        border-color: #eab308;
-        color: #854d0e;
-        transform: scale(1.06);
+        outline: 2.5px solid #eab308;
+        outline-offset: 1px;
+        border-radius: 7px;
       }
 
       .p119-ans-pill {
@@ -111,14 +154,28 @@
       }
 
       .p119-step-note {
-        font-size: 16px;
+        font-size: 15.5px;
         font-weight: 800;
         color: #1e40af;
         background: #eff6ff;
         border: 1.5px solid #93c5fd;
         border-radius: 10px;
-        padding: 6px 12px;
+        padding: 4px 12px;
         text-align: center;
+      }
+
+      .p119-tb-text {
+        font-size: clamp(16.5px, 1.7vw, 18.5px);
+        font-weight: 800;
+        line-height: 1.65;
+        color: #1e293b;
+        text-align: center;
+      }
+
+      .mul-card.hl {
+        border-color: #eab308;
+        background: #fefce8;
+        box-shadow: 0 3px 10px rgba(234, 179, 8, 0.18);
       }
 
       @keyframes p119Pop {
@@ -127,31 +184,6 @@
       }
 
       /* P.119 ② 塗色與做做看 */
-      .p119-paint-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
-        width: 100%;
-      }
-
-      .p119-paint-left {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        flex: 1 1 260px;
-      }
-
-      .p119-paint-right {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        flex: 1 1 260px;
-      }
-
       .p119-try-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -180,11 +212,6 @@
       }
 
       .p119-try-eq {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 6px;
         font-size: 22px;
         font-weight: 900;
       }
@@ -192,12 +219,13 @@
       .p119-num-slot {
         min-width: 52px;
         min-height: 48px;
-        padding: 4px 10px;
+        height: 48px;
+        padding: 0 10px;
         border-radius: 10px;
         border: 2.5px solid #93c5fd;
         background: #f8fbff;
         color: #1e3a8a;
-        font-size: 22px;
+        font-size: 21px;
         font-weight: 900;
         cursor: pointer;
         display: inline-flex;
@@ -216,23 +244,39 @@
       .p119-num-slot.small {
         min-width: 48px;
         min-height: 48px;
+        height: 48px;
         font-size: 19px;
+      }
+
+      /* 做做看分母等高容器，確保分數線中心與 ＝ 完全切齊 */
+      .p119-den-slot {
+        min-width: 52px;
+        min-height: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 900;
+        color: #0f172a;
       }
 
       .p119-slot-frac {
         display: inline-flex;
         flex-direction: column;
         align-items: center;
-        gap: 3px;
+        justify-content: center;
         vertical-align: middle;
       }
 
       .p119-slot-bar {
+        display: block;
         width: 100%;
         min-width: 54px;
         height: 3px;
         background: #0f172a;
         border-radius: 2px;
+        margin: 3px 0;
       }
 
       /* 觸控數字鍵盤 */
@@ -357,7 +401,7 @@
         height: 36px;
         padding: 0 8px;
         border-radius: 8px;
-        font-size: 22px;
+        font-size: 21px;
         font-weight: 900;
         border: 2.5px solid #2563eb;
         background: #eff6ff;
@@ -368,9 +412,22 @@
         border-color: #e11d48;
         background: #fff1f2;
         color: #be123c;
-        min-width: 30px;
-        height: 30px;
+        min-width: 32px;
+        height: 32px;
         font-size: 18px;
+        padding: 0 6px;
+      }
+
+      .p119-box-den {
+        min-width: 32px;
+        height: 32px !important;
+        min-height: 32px !important;
+        padding: 0 6px !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        font-weight: 900;
       }
 
       .p119-div-box {
@@ -407,14 +464,13 @@
     const filledInCake = opts.filledInCake !== undefined ? opts.filledInCake : 4;
     const litCount = opts.litCount !== undefined ? opts.litCount : 99;
     const interactive = Boolean(opts.interactive);
-    const size = opts.size || 124;
+    const size = opts.size || 110;
 
     const cx = 80;
     const cy = 80;
     const r = 64;
     let slices = '';
 
-    // 四個象限（右上、右下、左下、左上）
     for (let q = 0; q < 4; q++) {
       const globalNum = startNum + q;
       const isPresent = q < filledInCake;
@@ -433,7 +489,6 @@
       const stroke = !isPresent ? '#cbd5e1' : (isLit ? '#b45309' : '#d97706');
       const opacity = !isPresent ? '1' : (isLit ? '1' : '0.45');
 
-      // 蔥花點點座標
       const gx1 = (cx + r * 0.45 * Math.cos(mid - 0.22)).toFixed(1);
       const gy1 = (cy + r * 0.45 * Math.sin(mid - 0.22)).toFixed(1);
       const gx2 = (cx + r * 0.72 * Math.cos(mid + 0.18)).toFixed(1);
@@ -468,7 +523,7 @@
   }
 
   /* ── 單塊 1/4 蔥油餅扇形 SVG（P.120 合併前） ── */
-  function quarterWedgeSVG(size = 44) {
+  function quarterWedgeSVG(size = 38) {
     const cx = 8;
     const cy = 48;
     const r = 38;
@@ -489,7 +544,7 @@
   }
 
   /* ── 3 等分可塗色圓形 SVG（P.119 ②） ── */
-  function thirdsCircleSVG(circleIdx, paintedArr, size = 136) {
+  function thirdsCircleSVG(circleIdx, paintedArr, size = 112) {
     const cx = 80;
     const cy = 80;
     const r = 64;
@@ -542,7 +597,7 @@
   }
 
   /* ==========================================================================
-   * 分頁 1：p119_q1_1（P.119 ①(1) 整數換假分數）
+   * 分頁 1：p119_q1_1（P.119 ①(1) 整數換假分數 — 上下並列＋乘法意義）
    * ========================================================================== */
   function renderP119Q1_1(sectionEl) {
     ensureStyles();
@@ -577,46 +632,69 @@
     const bodyEl = sectionEl.querySelector('#p119-q1-1-body');
 
     function update() {
+      const mulNumHTML = '<span class="c-den">4</span><span class="p119-num-op">×</span><span class="c-whole">2</span>';
+      const rightNumHTML = state.ansShown
+        ? '<span class="c-rem">8</span>'
+        : '<span class="p119-qmark">？</span>';
+
       bodyEl.innerHTML = `
-        <div class="tb-grid-2">
-          <div class="tb-box">
-            <div class="p119-stage">
+        <div class="tb-box">
+          <!-- 上方圖形區 -->
+          <div class="p119-v-visual">
+            <div class="p119-whole-box">
+              <span class="c-whole" style="font-size:15.5px;">一共有 2 張</span>
               <div class="p119-pancake-row">
-                ${scallionPancakeSVG({ startNum: 1, filledInCake: 4, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 126 })}
-                ${scallionPancakeSVG({ startNum: 5, filledInCake: 4, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 126 })}
-              </div>
-              <div style="font-size:15px;font-weight:800;color:#475569;">
-                ${state.showNums ? `數到第 <strong style="color:#1d4ed8;">${state.litCount}</strong> 個 ${App.fracHTML(1, 4)} 張` : '點擊蔥油餅扇形可以逐片數 1 到 8'}
+                <div class="p119-cake-col">
+                  ${scallionPancakeSVG({ startNum: 1, filledInCake: 4, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 108 })}
+                  <span class="c-den" style="font-size:14px;">1 張平分成 4 份</span>
+                </div>
+                <div class="p119-cake-col">
+                  ${scallionPancakeSVG({ startNum: 5, filledInCake: 4, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 108 })}
+                  <span class="c-den" style="font-size:14px;">1 張平分成 4 份</span>
+                </div>
               </div>
             </div>
             <div class="p119-tb-text">
-              1 張是 4 個 ${App.fracHTML(1, 4)} 張，2 張是 8 個 ${App.fracHTML(1, 4)} 張，8 個 ${App.fracHTML(1, 4)} 張合起來是 ${App.fracHTML(8, 4)} 張。
+              1 張是 4 個 ${App.fracHTML(1, 4)} 張，2 張是 8 個 ${App.fracHTML(1, 4)} 張${state.showNums ? `（目前數到第 <strong style="color:#1d4ed8;">${state.litCount}</strong> 份）` : '（點擊扇形可逐片數 1 到 8）'}。
             </div>
           </div>
 
-          <div class="tb-box">
-            <div class="p119-stage">
-              <div class="p119-formula-box">
-                <span>2 ＝</span>
-                <span class="p119-ann-frac">
-                  <span class="p119-mul-tag">4 × 2</span>
-                  ${App.fracHTML(state.ansShown ? 8 : '？', 4, 'frac-lg')}
-                </span>
-                ${state.ansShown ? `<span>＝ ${App.fracHTML(8, 4, 'frac-lg')}</span>` : ''}
-              </div>
-              <div style="font-size:19px;font-weight:900;color:#1e293b;text-align:center;">
+          <!-- 正下方算式與分數對照（等號與分數線嚴格切齊） -->
+          <div class="p119-v-formula">
+            <div class="p119-formula-row">
+              <span class="eq-line">
+                <span class="c-whole">2</span>
+                <span class="eq-op">＝</span>
+                ${App.fracHTML(mulNumHTML, '<span class="c-den">4</span>', 'frac-lg')}
+                <span class="eq-op">＝</span>
+                ${App.fracHTML(rightNumHTML, '<span class="c-den">4</span>', 'frac-lg')}
+              </span>
+              <span style="font-size:19px;">
                 答：${state.ansShown ? `<span class="p119-ans-pill">8 個 ${App.fracHTML(1, 4)} 張，${App.fracHTML(8, 4)} 張</span>` : `（　）個 ${App.fracHTML(1, 4)} 張，（　）張`}
-              </div>
+              </span>
             </div>
-            <div class="p119-tb-text">
-              每張分成 4 份，2 張就是 <strong>4 × 2 ＝ 8</strong> 份，也就是 ${App.fracHTML(8, 4)} 張。
+          </div>
+
+          <!-- 三張乘法意義解釋卡 -->
+          <div class="mul-cards">
+            <div class="mul-card">
+              <div><span class="c-den">4</span> 代表什麼？</div>
+              <div>1 張蔥油餅平分成 <strong>4 份</strong>（1 張有 4 個 ${App.fracHTML(1, 4)} 張）</div>
+            </div>
+            <div class="mul-card">
+              <div><span class="c-whole">2</span> 代表什麼？</div>
+              <div>一共有 <strong>2 張</strong>完整的蔥油餅</div>
+            </div>
+            <div class="mul-card ${state.ansShown ? 'hl' : ''}">
+              <div><span class="c-rem">4 × 2 ＝ 8</span> 怎麼來？</div>
+              <div>每張 4 份 × 共 2 張 ＝ 一共 <strong>8 個</strong> ${App.fracHTML(1, 4)} 張，記作 ${App.fracHTML(8, 4)} 張！</div>
             </div>
           </div>
         </div>
 
         <div class="ctrl-bar">
-          <div style="font-size:16.5px;font-weight:800;color:#475569;">
-            點一點左圖蔥油餅，確認 2 張共有幾個 ${App.fracHTML(1, 4)} 張
+          <div style="font-size:16px;font-weight:800;color:#475569;">
+            點一點蔥油餅或按鈕，觀察 4 和 2 怎麼相乘！
           </div>
           <div class="btn-group">
             <button type="button" class="btn btn-outline" id="p119-q1-1-step">
@@ -672,7 +750,7 @@
   }
 
   /* ==========================================================================
-   * 分頁 2：p119_q1_2（P.119 ①(2) 帶分數換假分數）
+   * 分頁 2：p119_q1_2（P.119 ①(2) 帶分數換假分數 — 上下並列＋三步高亮）
    * ========================================================================== */
   function renderP119Q1_2(sectionEl) {
     ensureStyles();
@@ -680,7 +758,7 @@
     const state = {
       litCount: 11,
       showNums: false,
-      step: 0 // 0=起點, 1=4×2, 2=4×2+3, 3=11/4答案
+      step: 0 // 0=起點, 1=4×2, 2=8+3, 3=11/4
     };
 
     const qAudio = App.audioBtnHTML(
@@ -708,62 +786,103 @@
 
     function update() {
       const s = state.step;
-      let numTopHTML = '？';
-      let stepMsg = '按下「👉 下一步推導」看看分子怎麼算！';
-      if (s === 1) {
-        numTopHTML = '<span style="color:#15803d;">4 × 2</span> ＋ ？';
-        stepMsg = '步驟 1：2 張有 4 × 2 ＝ 8 個四分之一張';
+      const mixedLeft = App.mixedHTML('<span class="c-whole">2</span>', '<span class="c-rem">3</span>', '<span class="c-den">4</span>', 'frac-lg');
+      const denChip = '<span class="c-den">4</span>';
+      const baseMul = '<span class="c-den">4</span><span class="p119-num-op">×</span><span class="c-whole">2</span>';
+      const fullMul = `${baseMul}<span class="p119-num-op">＋</span><span class="c-rem">3</span>`;
+
+      let eqContentHTML = '';
+      let stepMsg = '';
+
+      if (s === 0) {
+        eqContentHTML = `
+          ${mixedLeft}
+          <span class="eq-op">＝</span>
+          ${App.fracHTML(fullMul, denChip, 'frac-lg')}
+          <span class="eq-op">＝</span>
+          ${App.fracHTML('<span class="p119-qmark">？</span>', denChip, 'frac-lg')}
+        `;
+        stepMsg = '按下「👉 下一步推導」，看整數 2 和分子 3 怎麼合併！';
+      } else if (s === 1) {
+        eqContentHTML = `
+          ${mixedLeft}
+          <span class="eq-op">＝</span>
+          ${App.fracHTML(`<span class="p119-hl-step">${baseMul}</span><span class="p119-num-op">＋</span><span class="c-rem">3</span>`, denChip, 'frac-lg')}
+        `;
+        stepMsg = '步驟 1：2 整張共有 4 × 2 ＝ 8 份（8 個四分之一張）';
       } else if (s === 2) {
-        numTopHTML = '<span style="color:#15803d;">4 × 2</span> ＋ <span style="color:#d97706;">3</span>';
-        stepMsg = '步驟 2：再加上多出來的 3 個，一共有 8 ＋ 3 ＝ 11 個';
-      } else if (s >= 3) {
-        numTopHTML = '11';
-        stepMsg = '步驟 3：11 個四分之一張，合起來就是四分之十一張！';
+        eqContentHTML = `
+          ${mixedLeft}
+          <span class="eq-op">＝</span>
+          ${App.fracHTML(`<span class="c-whole">8</span><span class="p119-num-op">＋</span><span class="p119-hl-step"><span class="c-rem">3</span></span>`, denChip, 'frac-lg')}
+        `;
+        stepMsg = '步驟 2：加上多出的 3 份，8 ＋ 3 ＝ 11 份';
+      } else {
+        eqContentHTML = `
+          ${mixedLeft}
+          <span class="eq-op">＝</span>
+          ${App.fracHTML(fullMul, denChip, 'frac-lg')}
+          <span class="eq-op">＝</span>
+          ${App.fracHTML('<span class="c-rem">11</span>', denChip, 'frac-lg')}
+        `;
+        stepMsg = '步驟 3：一共 11 個四分之一張，記作四分之十一張！';
       }
 
       bodyEl.innerHTML = `
-        <div class="tb-grid-2">
-          <div class="tb-box">
-            <div class="p119-stage">
-              <div class="p119-pancake-row" style="gap:8px;">
-                ${scallionPancakeSVG({ startNum: 1, filledInCake: 4, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 108 })}
-                ${scallionPancakeSVG({ startNum: 5, filledInCake: 4, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 108 })}
-                ${scallionPancakeSVG({ startNum: 9, filledInCake: 3, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 108 })}
+        <div class="tb-box">
+          <!-- 上方圖形區：並排兩框清楚對照 -->
+          <div class="p119-v-visual">
+            <div class="p119-pancake-row" style="align-items:stretch;">
+              <div class="p119-whole-box">
+                <div class="p119-pancake-row" style="gap:8px;">
+                  ${scallionPancakeSVG({ startNum: 1, filledInCake: 4, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 100 })}
+                  ${scallionPancakeSVG({ startNum: 5, filledInCake: 4, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 100 })}
+                </div>
+                <span style="font-size:15px;font-weight:900;color:#9a3412;">
+                  <span class="c-whole">2 整張</span>（每張 <span class="c-den">4 份</span> × <span class="c-whole">2 張</span> ＝ <strong>8 份</strong>）
+                </span>
               </div>
-              <div style="font-size:15px;font-weight:800;color:#475569;">
-                ${state.showNums ? `數到第 <strong style="color:#1d4ed8;">${state.litCount}</strong> 個 ${App.fracHTML(1, 4)} 張` : '點擊蔥油餅扇形可以逐片數 1 到 11'}
+
+              <div class="p119-rem-box">
+                ${scallionPancakeSVG({ startNum: 9, filledInCake: 3, litCount: state.litCount, showNums: state.showNums, interactive: true, size: 100 })}
+                <span style="font-size:15px;font-weight:900;color:#166534;">
+                  <span class="c-rem">多出的 ${App.fracHTML(3, 4)} 張</span>（多 3 份）
+                </span>
               </div>
             </div>
             <div class="p119-tb-text">
-              2 張是 8 個 ${App.fracHTML(1, 4)} 張，所以 ${App.mixedHTML(2, 3, 4)} 張合起來是……
+              2 張是 8 個 ${App.fracHTML(1, 4)} 張，所以 ${App.mixedHTML(2, 3, 4)} 張合起來是……${state.showNums ? `（目前數到第 <strong style="color:#1d4ed8;">${state.litCount}</strong> 份）` : ''}
             </div>
           </div>
 
-          <div class="tb-box">
-            <div class="p119-stage">
-              <div class="p119-formula-box">
-                <span>${App.mixedHTML(2, 3, 4, 'frac-lg')} ＝</span>
-                <span class="p119-ann-frac">
-                  <span class="p119-mul-tag ${s >= 1 ? 'active' : ''}">
-                    ${s === 0 ? '4 × 2 ＋ 3' : (s === 1 ? '4 × 2 ＝ 8' : '4 × 2 ＋ 3 ＝ 11')}
-                  </span>
-                  ${App.fracHTML(numTopHTML, 4, 'frac-lg')}
-                </span>
-                ${s >= 3 ? `<span>＝ ${App.fracHTML(11, 4, 'frac-lg')}</span>` : ''}
-              </div>
-
-              <div class="p119-step-note">${stepMsg}</div>
-
-              ${s >= 3 ? `<div class="p119-ans-pill">答：${App.fracHTML(11, 4)} 張</div>` : ''}
+          <!-- 正下方分數算式（等號與分數線嚴格切齊） -->
+          <div class="p119-v-formula">
+            <div class="p119-formula-row">
+              <span class="eq-line">${eqContentHTML}</span>
+              ${s >= 3 ? `<span class="p119-ans-pill">答：${App.fracHTML(11, 4)} 張</span>` : ''}
             </div>
-            <div class="p119-tb-text">
-              先算整數部分有幾個 ${App.fracHTML(1, 4)}，再加上剩下的分子。
+            <div class="p119-step-note">${stepMsg}</div>
+          </div>
+
+          <!-- 三張乘法意義解釋卡（隨步驟高亮） -->
+          <div class="mul-cards">
+            <div class="mul-card ${s === 1 ? 'hl' : ''}">
+              <div><span class="c-den">4</span>（分母）</div>
+              <div>1 張蔥油餅平分成 <strong>4 份</strong></div>
+            </div>
+            <div class="mul-card ${s === 1 ? 'hl' : ''}">
+              <div><span class="c-whole">2</span>（整數）</div>
+              <div>有 <strong>2 整張</strong>，共 <span class="c-den">4</span> × <span class="c-whole">2</span> ＝ <strong>8 份</strong></div>
+            </div>
+            <div class="mul-card ${s >= 2 ? 'hl' : ''}">
+              <div><span class="c-rem">＋ 3</span>（分子）</div>
+              <div>再加上多出的 <strong>3 份</strong>，8 ＋ 3 ＝ <strong>11 份</strong>，就是 ${App.fracHTML(11, 4)} 張！</div>
             </div>
           </div>
         </div>
 
         <div class="ctrl-bar">
-          <div style="font-size:16.5px;font-weight:800;color:#475569;">
+          <div style="font-size:16px;font-weight:800;color:#475569;">
             推導進度：第 ${s} 步（共 3 步）
           </div>
           <div class="btn-group">
@@ -810,15 +929,15 @@
   }
 
   /* ==========================================================================
-   * 分頁 3：p119_q2（P.119 ② 塗色與做做看 3 題）
+   * 分頁 3：p119_q2（P.119 ② 上下並列塗色＋等高對齊做做看 3 題）
    * ========================================================================== */
   function renderP119Q2(sectionEl) {
     ensureStyles();
 
     const TRY_ITEMS = [
-      { id: 't1', label: '①', leftHTML: '6', den: 4, ans: '24' },
-      { id: 't2', label: '②', leftHTML: App.mixedHTML(3, 4, 7), den: 7, ans: '25' },
-      { id: 't3', label: '③', leftHTML: App.mixedHTML(2, 5, 13), den: 13, ans: '31' }
+      { id: 't1', label: '①', leftHTML: '<span class="c-whole">6</span>', den: 4, ans: '24', hint: '1 張 4 份 × 6 張 ＝ 24 份' },
+      { id: 't2', label: '②', leftHTML: App.mixedHTML(3, 4, 7), den: 7, ans: '25', hint: '1 張 7 份 × 3 張 ＋ 4 份 ＝ 25 份' },
+      { id: 't3', label: '③', leftHTML: App.mixedHTML(2, 5, 13), den: 13, ans: '31', hint: '1 張 13 份 × 2 張 ＋ 5 份 ＝ 31 份' }
     ];
 
     const state = {
@@ -826,7 +945,7 @@
       paintStatus: null, // null | 'ok' | 'bad'
       inputs: { t1: '', t2: '', t3: '' },
       checked: { t1: null, t2: null, t3: null },
-      activeSlot: null // 't1' | 't2' | 't3' | null
+      activeSlot: null
     };
 
     const qAudio = App.audioBtnHTML(
@@ -854,40 +973,56 @@
 
     function update() {
       const paintedCount = state.painted.filter(Boolean).length;
-      let paintMsg = '請點擊左邊扇形塗上桃紅色！';
+      const rightNum = state.paintStatus === 'ok'
+        ? '<span class="c-rem">5</span>'
+        : (paintedCount > 0 ? `<span class="c-rem">${paintedCount}</span>` : '<span class="p119-qmark">？</span>');
+
+      let paintHint = `1 張 <span class="c-den">3 份</span> × <span class="c-whole">1 整張</span> ＋ <span class="c-rem">多 2 份</span> ＝ <strong>5 份</strong>（目前塗了 ${paintedCount} 份）`;
       if (state.paintStatus === 'ok') {
-        paintMsg = `✅ 答對了！塗了 5 個 ${App.fracHTML(1, 3)}，就是 ${App.fracHTML(5, 3)}！`;
+        paintHint = `✅ 答對了！1 張 3 份 × 1 整張 ＋ 多 2 份 ＝ <strong>5 份</strong>，就是 ${App.fracHTML(5, 3)}！`;
       } else if (state.paintStatus === 'bad') {
-        paintMsg = `❌ 目前塗了 ${paintedCount} 份，${App.mixedHTML(1, 2, 3)} 是 1 整張（3 份）又多 2 份，一共要塗 5 份喔！`;
-      } else if (paintedCount > 0) {
-        paintMsg = `目前塗了 <strong>${paintedCount} 個</strong> ${App.fracHTML(1, 3)} ＝ ${App.fracHTML(paintedCount, 3, 'frac-lg')}`;
+        paintHint = `❌ 目前塗了 ${paintedCount} 份，${App.mixedHTML(1, 2, 3)} 要塗滿 1 整張（3 份）又多 2 份，一共 5 份喔！`;
       }
 
       bodyEl.innerHTML = `
-        <!-- 上段：課本 ② 塗色 -->
+        <!-- 上段：課本 ② 上下並列 -->
         <div class="tb-box" style="padding:10px 14px;">
-          <div class="p119-paint-row">
-            <div class="p119-paint-left">
-              ${thirdsCircleSVG(0, state.painted, 124)}
-              ${thirdsCircleSVG(1, state.painted, 124)}
-            </div>
-            <div class="p119-paint-right">
-              <div style="font-size:19px;font-weight:900;color:#0f172a;">
-                ${paintMsg}
+          <div class="p119-v-visual">
+            <div class="p119-pancake-row" style="gap:20px;">
+              <div class="p119-cake-col">
+                ${thirdsCircleSVG(0, state.painted, 108)}
+                <span class="c-den" style="font-size:14px;">第 1 張：平分 3 份</span>
               </div>
+              <div class="p119-cake-col">
+                ${thirdsCircleSVG(1, state.painted, 108)}
+                <span class="c-rem" style="font-size:14px;">第 2 張：多 2 份</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p119-v-formula">
+            <div class="p119-formula-row">
+              <span class="eq-line">
+                ${App.mixedHTML('<span class="c-whole">1</span>', '<span class="c-rem">2</span>', '<span class="c-den">3</span>', 'frac-lg')}
+                <span class="eq-op">＝</span>
+                ${App.fracHTML('<span class="c-den">3</span><span class="p119-num-op">×</span><span class="c-whole">1</span><span class="p119-num-op">＋</span><span class="c-rem">2</span>', '<span class="c-den">3</span>', 'frac-lg')}
+                <span class="eq-op">＝</span>
+                ${App.fracHTML(rightNum, '<span class="c-den">3</span>', 'frac-lg')}
+              </span>
               <div class="btn-group">
                 <button type="button" class="btn btn-outline" id="p119-q2-demo">👀 示範塗色</button>
                 <button type="button" class="btn btn-primary" id="p119-q2-check-paint">✅ 檢查塗色</button>
                 <button type="button" class="btn btn-outline" id="p119-q2-reset-paint">🔄 重置</button>
               </div>
             </div>
+            <div class="p119-step-note">${paintHint}</div>
           </div>
         </div>
 
-        <!-- 下段：P.119 做做看 3 題 -->
+        <!-- 下段：P.119 做做看 3 題（等號與分數線嚴格切齊） -->
         <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <div style="font-size:17.5px;font-weight:900;color:#1e293b;">
+            <div style="font-size:17px;font-weight:900;color:#1e293b;">
               <span class="page-tag" style="background:#dcfce7;border-color:#86efac;color:#166534;">做做看</span>
               把整數或帶分數換成假分數（點擊空格填分子）。
             </div>
@@ -906,20 +1041,21 @@
               const focusCls = state.activeSlot === item.id ? 'focused' : '';
               return `
                 <div class="p119-try-card ${cardCls}">
-                  <div class="p119-try-eq">
+                  <div class="p119-try-eq eq-line">
                     <span class="page-tag">${item.label}</span>
-                    <span>${item.leftHTML} ＝</span>
+                    <span class="eq-line">${item.leftHTML}</span>
+                    <span class="eq-op">＝</span>
                     <span class="p119-slot-frac">
                       <button type="button" class="p119-num-slot ${focusCls}" data-try-slot="${item.id}" aria-label="${item.label} 分子">
                         ${val || '？'}
                       </button>
                       <span class="p119-slot-bar"></span>
-                      <span style="font-size:21px;font-weight:900;">${item.den}</span>
+                      <span class="p119-den-slot">${item.den}</span>
                     </span>
                   </div>
                   ${st !== null ? `
-                    <div style="font-size:15px;font-weight:900;color:${st ? '#15803d' : '#be123c'};">
-                      ${st ? '✅ 正確！' : `❌ 正解是 ${item.ans}`}
+                    <div style="font-size:14.5px;font-weight:900;color:${st ? '#15803d' : '#be123c'};text-align:center;">
+                      ${st ? '✅ 正確！' : `❌ 正解：${item.ans}`}（${item.hint}）
                     </div>
                   ` : ''}
                 </div>
@@ -931,7 +1067,6 @@
         </div>
       `;
 
-      // 點扇形塗色
       bodyEl.querySelectorAll('.p119-third-sector').forEach((sec) => {
         sec.addEventListener('click', () => {
           const idx = Number(sec.dataset.sector);
@@ -963,7 +1098,6 @@
         update();
       });
 
-      // 點分子空格開鍵盤
       bodyEl.querySelectorAll('[data-try-slot]').forEach((btn) => {
         btn.addEventListener('click', () => {
           App.playSfx('tap');
@@ -972,7 +1106,6 @@
         });
       });
 
-      // 鍵盤按鍵
       bodyEl.querySelectorAll('[data-kp-target]').forEach((kbtn) => {
         kbtn.addEventListener('click', () => {
           const target = kbtn.dataset.kpTarget;
@@ -1041,7 +1174,7 @@
     ];
 
     const state = {
-      sub: 'q1', // 'q1' | 'q2' | 'try'
+      sub: 'q1',
       merged1: false,
       merged2: false,
       divOpen: false,
@@ -1051,7 +1184,7 @@
         m3: { w: '', n: '', d: '' }
       },
       tryChecked: { m1: null, m2: null, m3: null },
-      activeField: null // e.g. 'm2:w'
+      activeField: null
     };
 
     const audioBtn1 = App.audioBtnHTML(
@@ -1094,10 +1227,10 @@
       const rem = totalWedges % 4;
       let html = '';
       for (let g = 0; g < fullGroups; g++) {
-        html += `<div class="p119-red-group">${quarterWedgeSVG(38).repeat(4)}</div>`;
+        html += `<div class="p119-red-group">${quarterWedgeSVG(36).repeat(4)}</div>`;
       }
       if (rem > 0) {
-        html += `<div class="p119-loose-group">${quarterWedgeSVG(38).repeat(rem)}</div>`;
+        html += `<div class="p119-loose-group">${quarterWedgeSVG(36).repeat(rem)}</div>`;
       }
       return html;
     }
@@ -1116,7 +1249,7 @@
           </div>
 
           <div class="tb-box">
-            <div class="p119-stage">
+            <div class="p119-v-visual">
               <div class="p119-merge-flex">
                 <div class="p119-wedge-groups">${buildWedgeGroups(12)}</div>
                 <div class="p119-arrow-btn-col">
@@ -1125,10 +1258,19 @@
                     ${state.merged1 ? '✅ 已合成 3 張' : '📦 每 4 塊合成 1 張'}
                   </button>
                 </div>
-                <div class="p119-pancake-row" style="gap:8px;${state.merged1 ? '' : 'opacity:0.35;'}">
-                  ${scallionPancakeSVG({ filledInCake: state.merged1 ? 4 : 0, size: 94 })}
-                  ${scallionPancakeSVG({ filledInCake: state.merged1 ? 4 : 0, size: 94 })}
-                  ${scallionPancakeSVG({ filledInCake: state.merged1 ? 4 : 0, size: 94 })}
+                <div class="p119-pancake-row" style="gap:10px;${state.merged1 ? '' : 'opacity:0.35;'}">
+                  <div class="p119-cake-col">
+                    ${scallionPancakeSVG({ filledInCake: state.merged1 ? 4 : 0, size: 90 })}
+                    <span class="c-whole" style="font-size:14px;">1 張</span>
+                  </div>
+                  <div class="p119-cake-col">
+                    ${scallionPancakeSVG({ filledInCake: state.merged1 ? 4 : 0, size: 90 })}
+                    <span class="c-whole" style="font-size:14px;">1 張</span>
+                  </div>
+                  <div class="p119-cake-col">
+                    ${scallionPancakeSVG({ filledInCake: state.merged1 ? 4 : 0, size: 90 })}
+                    <span class="c-whole" style="font-size:14px;">1 張</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1140,7 +1282,11 @@
           <div class="ctrl-bar">
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-size:21px;font-weight:900;">
               <span style="color:#0369a1;">12 ÷ 4 ＝ 3</span>
-              <span>${App.fracHTML(12, 4, 'frac-lg')} ＝ 3</span>
+              <span class="eq-line">
+                ${App.fracHTML(12, 4, 'frac-lg')}
+                <span class="eq-op">＝</span>
+                <span class="c-whole">3</span>
+              </span>
               <span class="p119-ans-pill">答：3 張</span>
             </div>
             <button type="button" class="btn btn-outline" id="p120-q3-1-reset">🔄 重置</button>
@@ -1173,7 +1319,7 @@
           </div>
 
           <div class="tb-box">
-            <div class="p119-stage">
+            <div class="p119-v-visual">
               <div class="p119-merge-flex">
                 <div class="p119-wedge-groups">${buildWedgeGroups(11)}</div>
                 <div class="p119-arrow-btn-col">
@@ -1182,10 +1328,19 @@
                     ${state.merged2 ? '✅ 已合成 2 張又 3 塊' : '📦 每 4 塊合成 1 張'}
                   </button>
                 </div>
-                <div class="p119-pancake-row" style="gap:8px;${state.merged2 ? '' : 'opacity:0.35;'}">
-                  ${scallionPancakeSVG({ filledInCake: state.merged2 ? 4 : 0, size: 94 })}
-                  ${scallionPancakeSVG({ filledInCake: state.merged2 ? 4 : 0, size: 94 })}
-                  ${scallionPancakeSVG({ filledInCake: state.merged2 ? 3 : 0, size: 94 })}
+                <div class="p119-pancake-row" style="gap:10px;${state.merged2 ? '' : 'opacity:0.35;'}">
+                  <div class="p119-cake-col">
+                    ${scallionPancakeSVG({ filledInCake: state.merged2 ? 4 : 0, size: 90 })}
+                    <span class="c-whole" style="font-size:14px;">1 張</span>
+                  </div>
+                  <div class="p119-cake-col">
+                    ${scallionPancakeSVG({ filledInCake: state.merged2 ? 4 : 0, size: 90 })}
+                    <span class="c-whole" style="font-size:14px;">1 張</span>
+                  </div>
+                  <div class="p119-cake-col">
+                    ${scallionPancakeSVG({ filledInCake: state.merged2 ? 3 : 0, size: 90 })}
+                    <span class="c-rem" style="font-size:14px;">${App.fracHTML(3, 4)} 張</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1197,13 +1352,16 @@
           <div class="ctrl-bar">
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:20px;font-weight:900;">
               <span style="color:#0369a1;">11 ÷ 4 ＝ <strong style="color:#1d4ed8;">2</strong> … <strong style="color:#be123c;">3</strong></span>
-              <span style="display:inline-flex;align-items:center;gap:4px;">
-                ${App.fracHTML(11, 4, 'frac-lg')} ＝
-                <span class="p119-box-num">2</span>
-                <span class="frac">
-                  <span class="f-num"><span class="p119-box-num red">3</span></span>
-                  <span class="f-bar"></span>
-                  <span class="f-den">4</span>
+              <span class="eq-line">
+                ${App.fracHTML(11, 4, 'frac-lg')}
+                <span class="eq-op">＝</span>
+                <span class="mixed">
+                  <span class="p119-box-num">2</span>
+                  <span class="frac">
+                    <span class="f-num" style="padding:0;min-height:32px;"><span class="p119-box-num red">3</span></span>
+                    <span class="f-bar"></span>
+                    <span class="f-den p119-box-den">4</span>
+                  </span>
                 </span>
               </span>
               <span class="p119-ans-pill">答：${App.mixedHTML(2, 3, 4)} 張</span>
@@ -1262,7 +1420,7 @@
         return;
       }
 
-      // P.120 做做看 3 題
+      // P.120 做做看 3 題（整數格／分子格／分母格嚴格等高並套用 .eq-line＋.eq-op）
       const fieldNames = { w: '整數', n: '分子', d: '分母' };
       const activeMeta = state.activeField ? state.activeField.split(':') : null;
       const activeLabel = activeMeta
@@ -1298,11 +1456,12 @@
 
             return `
               <div class="p119-try-card ${cardCls}">
-                <div class="p119-try-eq">
+                <div class="p119-try-eq eq-line">
                   <span class="page-tag">${item.label}</span>
-                  <span>${App.fracHTML(item.num, item.den, 'frac-lg')} ＝</span>
+                  ${App.fracHTML(item.num, item.den, 'frac-lg')}
+                  <span class="eq-op">＝</span>
                   ${item.isWhole ? slotHTML('w', '整數') : `
-                    <span style="display:inline-flex;align-items:center;gap:4px;">
+                    <span class="mixed" style="gap:6px;">
                       ${slotHTML('w', '整')}
                       <span class="p119-slot-frac">
                         ${slotHTML('n', '子')}

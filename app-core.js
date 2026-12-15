@@ -398,13 +398,19 @@
       <div class="cheat-a2-grid">
         <article class="cheat-a2-card">
           <h3>① 整數／帶分數換假分數</h3>
-          <p class="cheat-a2-rule"><span class="kw">分母 × 整數 ＋ 分子</span> 放分子，<strong>分母不變</strong>。</p>
+          <p class="cheat-a2-rule">
+            <span class="c-den">藍色分母</span>（1 張平分成幾份）×
+            <span class="c-whole">橘色整數</span>（有幾張完整的）＋
+            <span class="c-rem">綠色分子</span>（旁邊多幾份），放分子，分母不變。
+          </p>
           <div class="cheat-a2-ex">
-            ${mixedHTML(2, 3, 4)}
-            <span>＝</span>
-            ${fracHTML("4×2＋3", 4)}
-            <span>＝</span>
-            ${fracHTML(11, 4)}
+            <span class="eq-line">
+              ${mixedHTML('<span class="c-whole">2</span>', '<span class="c-rem">3</span>', '<span class="c-den">4</span>')}
+              <span class="eq-op">＝</span>
+              ${fracHTML('<span class="c-den">4</span> × <span class="c-whole">2</span> ＋ <span class="c-rem">3</span>', '<span class="c-den">4</span>')}
+              <span class="eq-op">＝</span>
+              ${fracHTML(11, 4)}
+            </span>
           </div>
         </article>
 
@@ -412,9 +418,12 @@
           <h3>② 假分數換整數或帶分數</h3>
           <p class="cheat-a2-rule"><span class="kw">分子 ÷ 分母 ＝ 商 … 餘數</span>（商是整數，餘數是新分子，分母不變）。</p>
           <div class="cheat-a2-ex">
-            ${fracHTML(11, 4)}
-            <span>：11 ÷ 4 ＝ 2 … 3 →</span>
-            ${mixedHTML(2, 3, 4)}
+            <span class="eq-line">
+              ${fracHTML(11, 4)}
+              <span>（11 ÷ 4 ＝ 2 … 3）</span>
+              <span class="eq-op">＝</span>
+              ${mixedHTML(2, 3, 4)}
+            </span>
           </div>
         </article>
 
@@ -422,11 +431,13 @@
           <h3>③ 同分母比大小</h3>
           <p class="cheat-a2-rule"><strong>帶對帶</strong>先比整數；<strong>帶對假</strong>先換成同一種再比。</p>
           <div class="cheat-a2-ex">
-            ${mixedHTML(2, 5, 8)}
-            <span>＝</span>
-            ${fracHTML(21, 8)}
-            <span>＞</span>
-            ${fracHTML(19, 8)}
+            <span class="eq-line">
+              ${mixedHTML(2, 5, 8)}
+              <span class="eq-op">＝</span>
+              ${fracHTML(21, 8)}
+              <span class="eq-op">＞</span>
+              ${fracHTML(19, 8)}
+            </span>
           </div>
         </article>
       </div>

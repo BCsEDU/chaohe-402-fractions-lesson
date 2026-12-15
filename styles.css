@@ -323,10 +323,14 @@ main {
 
 .f-num,
 .f-den {
-  display: block;
-  padding: 0 0.2em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em;
+  padding: 1px 0.22em;
   font-size: 0.86em;
-  line-height: 1.12;
+  line-height: 1.1;
+  min-height: calc(1.1em + 7px);
 }
 
 .f-bar {
@@ -342,14 +346,18 @@ main {
 .mixed {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   vertical-align: middle;
-  gap: 0.1em;
+  gap: 0.14em;
   margin: 0 0.16em;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
 
 .m-whole {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.28em;
   line-height: 1;
 }
@@ -375,6 +383,111 @@ main {
 .mixed.frac-lg .f-bar {
   height: 3.5px;
   margin: 3px 0;
+}
+
+/* =========================================================
+ * 算式等號對齊與三色語意標記
+ * ======================================================= */
+.eq-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  line-height: 1;
+}
+
+.eq-op {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.eq-stack {
+  display: grid;
+  grid-template-columns: max-content auto max-content;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 8px;
+  max-width: 100%;
+}
+
+.eq-l {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+.eq-m {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.eq-r {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  flex-wrap: wrap;
+}
+
+.c-den,
+.c-whole,
+.c-rem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  padding: 1px 7px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.c-den {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+}
+
+.c-whole {
+  color: #c2410c;
+  background: #fff7ed;
+  border: 1.5px solid #fdba74;
+}
+
+.c-rem {
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+}
+
+.mul-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.mul-card {
+  background: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  color: var(--text);
+  min-width: 0;
 }
 
 /* =========================================================
@@ -1331,7 +1444,8 @@ button.pill {
 }
 
 @media (max-width: 680px) {
-  .tb-grid-2 {
+  .tb-grid-2,
+  .mul-cards {
     grid-template-columns: minmax(0, 1fr);
   }
 }
