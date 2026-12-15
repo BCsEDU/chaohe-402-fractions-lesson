@@ -825,7 +825,7 @@
 
       const renderStack = (rows, count) => {
         if (count === 0) {
-          return `<div class="p121-step-placeholder">點擊「👉 下一步」或此框逐步展開推導</div>`;
+          return "";
         }
         return `<div class="eq-stack p121-eq-stack">${rows.slice(0, count).join("")}</div>`;
       };
@@ -955,9 +955,7 @@
         <div class="p121-try-grid">${cardsHTML}</div>
 
         <div class="ctrl-bar">
-          <span style="font-size:15.5px;font-weight:800;color:#475569;">
-            點選方框或右側「＞」「＜」「＝」符號按鈕填入，再按檢查！
-          </span>
+          <span></span>
           <div class="btn-group">
             <button type="button" class="btn btn-ok" data-try-act="check">✅ 檢查</button>
             <button type="button" class="btn btn-warn" data-try-act="reveal">👀 看解答</button>

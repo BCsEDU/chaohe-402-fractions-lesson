@@ -585,7 +585,6 @@
       <div class="p119-keypad">
         <div class="p119-keypad-head">
           <span>👆 輸入：<strong>${label}</strong></span>
-          <span>點數字直接填入</span>
         </div>
         <div class="p119-keypad-grid">
           ${digits.map((d) => `<button type="button" class="p119-key-btn" data-kp-target="${keyTarget}" data-kp-val="${d}">${d}</button>`).join('')}
@@ -655,7 +654,7 @@
               </div>
             </div>
             <div class="p119-tb-text">
-              1 張是 4 個 ${App.fracHTML(1, 4)} 張，2 張是 8 個 ${App.fracHTML(1, 4)} 張${state.showNums ? `（目前數到第 <strong style="color:#1d4ed8;">${state.litCount}</strong> 份）` : '（點擊扇形可逐片數 1 到 8）'}。
+              1 張是 4 個 ${App.fracHTML(1, 4)} 張，2 張是 8 個 ${App.fracHTML(1, 4)} 張${state.showNums ? `（目前數到第 <strong style="color:#1d4ed8;">${state.litCount}</strong> 份）` : ''}。
             </div>
           </div>
 
@@ -693,9 +692,7 @@
         </div>
 
         <div class="ctrl-bar">
-          <div style="font-size:16px;font-weight:800;color:#475569;">
-            點一點蔥油餅或按鈕，觀察 4 和 2 怎麼相乘！
-          </div>
+          <div></div>
           <div class="btn-group">
             <button type="button" class="btn btn-outline" id="p119-q1-1-step">
               ${state.showNums && state.litCount < 8 ? `🔢 下一片（${state.litCount}）` : (state.showNums ? '✨ 全部亮起' : '🔢 逐片點數')}
@@ -802,7 +799,7 @@
           <span class="eq-op">＝</span>
           ${App.fracHTML('<span class="p119-qmark">？</span>', denChip, 'frac-lg')}
         `;
-        stepMsg = '按下「👉 下一步推導」，看整數 2 和分子 3 怎麼合併！';
+        stepMsg = '';
       } else if (s === 1) {
         eqContentHTML = `
           ${mixedLeft}
@@ -861,7 +858,7 @@
               <span class="eq-line">${eqContentHTML}</span>
               ${s >= 3 ? `<span class="p119-ans-pill">答：${App.fracHTML(11, 4)} 張</span>` : ''}
             </div>
-            <div class="p119-step-note">${stepMsg}</div>
+            ${stepMsg ? `<div class="p119-step-note">${stepMsg}</div>` : ''}
           </div>
 
           <!-- 三張乘法意義解釋卡（隨步驟高亮） -->
@@ -882,9 +879,7 @@
         </div>
 
         <div class="ctrl-bar">
-          <div style="font-size:16px;font-weight:800;color:#475569;">
-            推導進度：第 ${s} 步（共 3 步）
-          </div>
+          <div></div>
           <div class="btn-group">
             <button type="button" class="btn btn-primary" id="p119-q1-2-next" ${s >= 3 ? 'disabled' : ''}>👉 下一步推導</button>
             <button type="button" class="btn btn-warn" id="p119-q1-2-ans">👀 直接看答案</button>
@@ -1024,7 +1019,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <div style="font-size:17px;font-weight:900;color:#1e293b;">
               <span class="page-tag" style="background:#dcfce7;border-color:#86efac;color:#166534;">做做看</span>
-              把整數或帶分數換成假分數（點擊空格填分子）。
+              把整數或帶分數換成假分數。
             </div>
             <div class="btn-group">
               <button type="button" class="btn btn-primary" id="p119-q2-try-check">✅ 檢查</button>
@@ -1433,7 +1428,7 @@
             <div class="q-title">
               <span class="page-tag">P.120</span>
               <span class="page-tag" style="background:#dcfce7;border-color:#86efac;color:#166534;">做做看</span>
-              把假分數換成整數或帶分數（點擊空格填答）。
+              把假分數換成整數或帶分數。
             </div>
             <div class="btn-group">
               <button type="button" class="btn btn-primary" id="p120-try-check">✅ 檢查</button>

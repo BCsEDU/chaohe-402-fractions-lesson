@@ -989,7 +989,7 @@
       const awaitingCls = state.selectedCardId ? "awaiting" : "";
       const cardsHTML = cardsInBin.length
         ? cardsInBin.map((c) => renderCardEl(c, zoneId)).join("")
-        : `<span class="p118-bin-empty">拖進來放這裡</span>`;
+        : "";
 
       return `
         <div class="p118-bin ${zoneId} ${awaitingCls}" data-drop-zone="${zoneId}" role="region" aria-label="${title} 分類盤">
@@ -1070,13 +1070,6 @@
               <div class="p118-tray-row r5">
                 ${row2Cards.map(renderTraySlot).join("")}
               </div>
-              <div class="p118-tray-tip">
-                ${
-                  state.selectedCardId
-                    ? `已選取 ${renderCardFracHTML(CARD_BY_ID.get(state.selectedCardId))}，請點右邊格子放入（或直接按住卡片拖曳）`
-                    : "按住卡片直接拖進右邊分類盤，也可點卡片再點格子"
-                }
-              </div>
             </div>
 
             <div class="p118-platter">
@@ -1111,7 +1104,7 @@
                 return `
                   <button type="button" class="p118-think-row" data-think-idx="${idx}" aria-pressed="${shown ? "true" : "false"}">
                     <span>${qText}</span>
-                    <span class="p118-think-ans ${shown ? "shown" : "hidden"}">${shown ? "是" : "點看答案"}</span>
+                    <span class="p118-think-ans ${shown ? "shown" : "hidden"}">${shown ? "是" : "？"}</span>
                   </button>
                 `;
               })
@@ -1475,7 +1468,6 @@
         <div class="p118-keypad">
           <div class="p118-keypad-head">
             <span>👆 填入：<strong>${FIELD_LABEL[qState.activeField]}</strong></span>
-            <span>點擊數字直接輸入</span>
           </div>
           <div class="p118-keypad-grid">
             ${digits

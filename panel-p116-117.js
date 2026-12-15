@@ -528,7 +528,7 @@
       const cupsHTML = state.filled.map((isFilled, i) => `
         <button type="button" class="p116-cup-btn ${isFilled ? 'filled' : ''}" data-cup="${i}" aria-pressed="${isFilled}">
           ${cupSVG(isFilled ? 1 : 0, { width: 76, height: 96, showScale: true })}
-          <span class="p116-cup-cap">${isFilled ? `${App.fracHTML(1, 4)} 杯` : '點我填色'}</span>
+          <span class="p116-cup-cap">${isFilled ? `${App.fracHTML(1, 4)} 杯` : ''}</span>
         </button>
       `).join('');
 
@@ -653,7 +653,7 @@
       const cupsHTML = state.filled.map((isFilled, i) => `
         <button type="button" class="p116-cup-btn ${isFilled ? 'filled' : ''}" data-cup="${i}" aria-pressed="${isFilled}">
           ${cupSVG(isFilled ? 1 : 0, { width: 70, height: 92, showScale: true })}
-          <span class="p116-cup-cap">${isFilled ? `${App.fracHTML(1, 4)} 杯` : '點我填色'}</span>
+          <span class="p116-cup-cap">${isFilled ? `${App.fracHTML(1, 4)} 杯` : ''}</span>
         </button>
       `).join('');
 
@@ -1095,7 +1095,7 @@
 
         <div class="ctrl-bar">
           <div style="font-size:17px;font-weight:800;color:#475569;">
-            目前：<strong>${eggs} 個</strong>雞蛋（點蛋槽可放或拿蛋）
+            目前：<strong>${eggs} 個</strong>雞蛋
           </div>
           <div class="btn-group">
             <button type="button" class="btn ${state.frameOn ? 'btn-primary' : 'btn-outline'}" id="p117-q2-frame">
