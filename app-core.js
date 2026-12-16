@@ -21,6 +21,16 @@
       "p121_q5",
       "a2_quiz",
     ],
+    3: [
+      "p122_add",
+      "p123_q3",
+      "p123_q4",
+      "p124_q5",
+      "p124_q6",
+      "p125_q7",
+      "p125_brain",
+      "a3_quiz",
+    ],
   };
 
   const TAB_ACTIVITY = {};
@@ -30,7 +40,7 @@
     });
   });
 
-  const TAB_ORDER = [...ACT_TABS[1], ...ACT_TABS[2]];
+  const TAB_ORDER = [...ACT_TABS[1], ...ACT_TABS[2], ...ACT_TABS[3]];
 
   const state = {
     initialized: false,
@@ -41,6 +51,7 @@
     lastTabByAct: {
       1: "p116_q1_1",
       2: "p119_q1_1",
+      3: "p122_add",
     },
   };
 
@@ -437,6 +448,55 @@
               ${fracHTML(21, 8)}
               <span class="eq-op">＞</span>
               ${fracHTML(19, 8)}
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <div class="cheat-section-title">📙 活動 3｜分數的加減與退位（P.122–125）</div>
+      <div class="cheat-a2-grid">
+        <article class="cheat-a2-card">
+          <h3>① 同分母分數加減</h3>
+          <p class="cheat-a2-rule"><span class="c-den">分母</span>不變，只把<span class="c-rem">分子</span>相加減（假分數答案記得換成帶分數或整數）。</p>
+          <div class="cheat-a2-ex">
+            <span class="eq-line">
+              ${fracHTML(5, '<span class="c-den">8</span>')}
+              <span class="eq-op">＋</span>
+              ${fracHTML(6, '<span class="c-den">8</span>')}
+              <span class="eq-op">＝</span>
+              ${fracHTML(11, '<span class="c-den">8</span>')}
+              <span class="eq-op">＝</span>
+              ${mixedHTML(1, 3, '<span class="c-den">8</span>')}
+            </span>
+          </div>
+        </article>
+
+        <article class="cheat-a2-card">
+          <h3>② 帶分數加法進位</h3>
+          <p class="cheat-a2-rule">
+            <span class="c-whole">整數</span>加整數、分數加分數；過渡記法如 ${mixedHTML(3, 7, 5)} 要把
+            <span class="eq-line">${fracHTML(7, 5)} <span class="eq-op">＝</span> ${mixedHTML(1, 2, 5)}</span>
+            進位寫成 ${mixedHTML(4, 2, 5)}。
+          </p>
+          <div class="cheat-a2-ex">
+            <span class="eq-line">
+              ${mixedHTML('<span class="c-whole">3</span>', '<span class="c-rem">7</span>', '<span class="c-den">5</span>')}
+              <span class="eq-op">＝</span>
+              ${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">2</span>', '<span class="c-den">5</span>')}
+            </span>
+          </div>
+        </article>
+
+        <article class="cheat-a2-card">
+          <h3>③ 看分母借 1 不是借 10</h3>
+          <p class="cheat-a2-rule">
+            <span class="c-whole">整數減 1</span> → 借來的 1 換成 ${fracHTML("分母", "分母")} → 加上<span class="c-rem">原分子</span>再減。
+          </p>
+          <div class="cheat-a2-ex">
+            <span class="eq-line">
+              ${mixedHTML('<span class="c-whole">5</span>', '<span class="c-rem">3</span>', '<span class="c-den">16</span>')}
+              <span class="eq-op">＝</span>
+              ${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')}
             </span>
           </div>
         </article>

@@ -8,7 +8,7 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>分數｜P.116–121</title>
+    <title>分數｜P.116–125</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -22,7 +22,7 @@
         <div class="hdr-top">
           <div class="brand">
             <span class="brand-badge">9</span>
-            <span>分數｜P.116–121</span>
+            <span>分數｜P.116–125</span>
           </div>
 
           <div class="act-switch" role="tablist" aria-label="活動切換">
@@ -45,6 +45,16 @@
               aria-selected="false"
             >
               活動 2｜P.119–121
+            </button>
+            <button
+              id="actBtn3"
+              class="act-switch-btn"
+              type="button"
+              role="tab"
+              data-act-btn="3"
+              aria-selected="false"
+            >
+              活動 3｜P.122–125
             </button>
           </div>
 
@@ -110,6 +120,31 @@
           <button class="tab-btn hidden-act" type="button" role="tab" data-act="2" aria-selected="false" data-tab="a2_quiz">
             🏆 活動2 挑戰
           </button>
+
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="p122_add">
+            P.122 ①② 真假分數加
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="p123_q3">
+            P.123 ③ 帶分數加法
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="p123_q4">
+            P.123 ④ 混合加與做做看
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="p124_q5">
+            P.124 ⑤ 整數減真分數
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="p124_q6">
+            P.124 ⑥ 整數減帶分數
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="p125_q7">
+            P.125 ⑦ 帶分數退位減
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="p125_brain">
+            P.125 動動腦金字塔
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="a3_quiz">
+            🏆 活動3 挑戰
+          </button>
         </nav>
       </header>
 
@@ -130,6 +165,15 @@
         <section id="panel-p121_q4" class="panel" role="tabpanel" aria-label="P.121 ④ 粉蠟筆比大小"></section>
         <section id="panel-p121_q5" class="panel" role="tabpanel" aria-label="P.121 ⑤ 繩子比大小"></section>
         <section id="panel-a2_quiz" class="panel" role="tabpanel" aria-label="🏆 活動2 挑戰"></section>
+
+        <section id="panel-p122_add" class="panel" role="tabpanel" aria-label="P.122 ①② 真假分數加"></section>
+        <section id="panel-p123_q3" class="panel" role="tabpanel" aria-label="P.123 ③ 帶分數加法"></section>
+        <section id="panel-p123_q4" class="panel" role="tabpanel" aria-label="P.123 ④ 混合加與做做看"></section>
+        <section id="panel-p124_q5" class="panel" role="tabpanel" aria-label="P.124 ⑤ 整數減真分數"></section>
+        <section id="panel-p124_q6" class="panel" role="tabpanel" aria-label="P.124 ⑥ 整數減帶分數"></section>
+        <section id="panel-p125_q7" class="panel" role="tabpanel" aria-label="P.125 ⑦ 帶分數退位減"></section>
+        <section id="panel-p125_brain" class="panel" role="tabpanel" aria-label="P.125 動動腦金字塔"></section>
+        <section id="panel-a3_quiz" class="panel" role="tabpanel" aria-label="🏆 活動3 挑戰"></section>
       </main>
     </div>
 
@@ -164,6 +208,8 @@
     <script src="panel-p118-quiz.js"></script>
     <script src="panel-p119-120.js"></script>
     <script src="panel-p121-quiz.js"></script>
+    <script src="panel-p122-123.js"></script>
+    <script src="panel-p124-125.js"></script>
     <script>
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {

@@ -112,7 +112,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 900;
   color: #1e3a8a;
   white-space: nowrap;
@@ -151,12 +151,12 @@ header {
 .act-switch-btn {
   min-height: 48px;
   min-width: 48px;
-  padding: 6px 13px;
+  padding: 6px 10px;
   border-radius: 10px;
   border: none;
   background: transparent;
   color: #334155;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 900;
   cursor: pointer;
   white-space: nowrap;
@@ -196,12 +196,12 @@ header {
 .hdr-btn {
   min-height: 48px;
   min-width: 48px;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: 12px;
   border: 2px solid var(--border);
   background: var(--surface-soft);
   color: #1e3a5f;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -331,6 +331,7 @@ main {
   font-size: 0.86em;
   line-height: 1.1;
   min-height: calc(1.1em + 7px);
+  white-space: nowrap;
 }
 
 .f-bar {
@@ -1381,7 +1382,7 @@ button.pill {
 .cheat-a2-rule {
   font-size: 15.5px;
   font-weight: 800;
-  line-height: 1.65;
+  line-height: 1.9;
   color: #1e293b;
 }
 
