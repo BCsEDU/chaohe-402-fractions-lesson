@@ -415,6 +415,17 @@ main {
   max-width: 100%;
 }
 
+/* 遞等式：原式獨立一行，凡有等號一律往下換行對齊 */
+.eq-steps {
+  display: grid;
+  grid-template-columns: auto max-content;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 8px;
+  justify-content: center;
+  max-width: 100%;
+}
+
 .eq-l {
   justify-self: end;
   display: inline-flex;

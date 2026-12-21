@@ -728,27 +728,29 @@
         let stepFormulaHTML = '';
         if (state.moved === 0) {
           stepFormulaHTML = `
-            <span class="eq-l eq-line">${App.fracHTML(5, 8, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(6, 8, 'frac-lg')}</span>
+            <span></span>
+            <span class="eq-r eq-line">${App.fracHTML(5, 8, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(6, 8, 'frac-lg')}</span>
             <span class="eq-m eq-op">＝</span>
             <span class="eq-r eq-line">${App.fracHTML('？', 8, 'frac-lg')}</span>
           `;
         } else if (!isFull) {
           stepFormulaHTML = `
-            <span class="eq-l eq-line">${App.fracHTML(5, 8, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(6, 8, 'frac-lg')}</span>
+            <span></span>
+            <span class="eq-r eq-line">${App.fracHTML(5, 8, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(6, 8, 'frac-lg')}</span>
             <span class="eq-m eq-op">＝</span>
             <span class="eq-r eq-line">${App.fracHTML(leftSlices, 8, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(rightSlices, 8, 'frac-lg')}</span>
           `;
         } else {
           stepFormulaHTML = `
-            <span class="eq-l eq-line">${App.fracHTML(5, 8, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(6, 8, 'frac-lg')}</span>
+            <span></span>
+            <span class="eq-r eq-line">${App.fracHTML(5, 8, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(6, 8, 'frac-lg')}</span>
+
             <span class="eq-m eq-op">＝</span>
             <span class="eq-r eq-line">${App.fracHTML(8, 8, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(3, 8, 'frac-lg')}</span>
 
-            <span></span>
             <span class="eq-m eq-op">＝</span>
             <span class="eq-r eq-line">${App.fracHTML(11, 8, 'frac-lg')}</span>
 
-            <span></span>
             <span class="eq-m eq-op">＝</span>
             <span class="eq-r eq-line">${App.mixedHTML(1, 3, 8, 'frac-lg')}</span>
           `;
@@ -792,10 +794,10 @@
               </div>
             </div>
 
-            <!-- 正下方算式（.eq-stack 垂直對齊） -->
+            <!-- 正下方算式（.eq-steps 遞等式對齊） -->
             <div class="p122-v-formula">
               <div class="p122-eq-area">
-                <div class="eq-stack">
+                <div class="eq-steps">
                   ${stepFormulaHTML}
                 </div>
                 ${isFull ? `<span class="p122-ans-pill">答：${App.mixedHTML(1, 3, 8)} 個</span>` : ''}
@@ -931,12 +933,12 @@
 
             <div class="p122-v-formula">
               <div class="p122-eq-area">
-                <div class="eq-stack">
-                  <span class="eq-l eq-line">${App.fracHTML(7, 6, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(11, 6, 'frac-lg')}</span>
+                <div class="eq-steps">
+                  <span></span>
+                  <span class="eq-r eq-line">${App.fracHTML(7, 6, 'frac-lg')} <span class="eq-op">＋</span> ${App.fracHTML(11, 6, 'frac-lg')}</span>
                   <span class="eq-m eq-op">＝</span>
                   <span class="eq-r eq-line">${App.fracHTML(state.ans2 ? 18 : '？', 6, 'frac-lg')}</span>
                   ${state.ans2 ? `
-                    <span></span>
                     <span class="eq-m eq-op">＝</span>
                     <span class="eq-r eq-line"><span class="c-whole">3</span></span>
                   ` : ''}
@@ -1235,22 +1237,22 @@
             ${visualHTML}
           </div>
 
-          <!-- 正下方漸進垂直對齊算式（.eq-stack） -->
+          <!-- 正下方漸進遞等式算式（.eq-steps） -->
           <div class="p122-v-formula">
             <div class="p122-eq-area">
-              <div class="eq-stack">
-                <span class="eq-l eq-line">${App.mixedHTML(1, 4, 5)} <span class="eq-op">＋</span> ${App.mixedHTML(2, 3, 5)}</span>
+              <div class="eq-steps">
+                <span></span>
+                <span class="eq-r eq-line p122-eq-r-nowrap">${App.mixedHTML(1, 4, 5)} <span class="eq-op">＋</span> ${App.mixedHTML(2, 3, 5)}</span>
+
                 <span class="eq-m eq-op">＝</span>
                 <span class="eq-r eq-line p122-eq-r-nowrap">(1 <span class="eq-op">＋</span> 2) <span class="eq-op">＋</span> (${App.fracHTML(4, 5)} <span class="eq-op">＋</span> ${App.fracHTML(3, 5)})</span>
 
                 ${s >= 1 ? `
-                  <span></span>
                   <span class="eq-m eq-op">＝</span>
                   <span class="eq-r eq-line p122-eq-r-nowrap">3 <span class="eq-op">＋</span> ${App.fracHTML(7, 5)}</span>
                 ` : ''}
 
                 ${s >= 2 ? `
-                  <span></span>
                   <span class="eq-m eq-op">＝</span>
                   <span class="eq-r eq-line p122-eq-r-nowrap">
                     ${App.mixedHTML(3, 7, 5)}
@@ -1259,7 +1261,6 @@
                 ` : ''}
 
                 ${s >= 3 ? `
-                  <span></span>
                   <span class="eq-m eq-op">＝</span>
                   <span class="eq-r eq-line p122-eq-r-nowrap">
                     ${App.mixedHTML(4, 2, 5)}
@@ -1529,17 +1530,17 @@
             <div class="tb-box">
               <div class="p122-strat-head">👦 我先換成假分數，再計算。</div>
               <div class="p122-v-formula" style="border-color:#c5e1a5;">
-                <div class="eq-stack" style="font-size:19px;font-weight:900;">
-                  <span class="eq-l eq-line">${App.mixedHTML(2, 3, 10)} <span class="eq-op">＋</span> ${App.fracHTML(14, 10)}</span>
+                <div class="eq-steps" style="font-size:19px;font-weight:900;">
+                  <span></span>
+                  <span class="eq-r eq-line">${App.mixedHTML(2, 3, 10)} <span class="eq-op">＋</span> ${App.fracHTML(14, 10)}</span>
+
                   <span class="eq-m eq-op">＝</span>
                   <span class="eq-r eq-line">${App.fracHTML(23, 10)} <span class="eq-op">＋</span> ${App.fracHTML(14, 10)}</span>
 
                   ${state.expanded ? `
-                    <span></span>
                     <span class="eq-m eq-op">＝</span>
                     <span class="eq-r eq-line">${App.fracHTML(37, 10)}</span>
 
-                    <span></span>
                     <span class="eq-m eq-op">＝</span>
                     <span class="eq-r eq-line">${App.mixedHTML(3, 7, 10)}</span>
                   ` : ''}
@@ -1550,13 +1551,14 @@
             <div class="tb-box">
               <div class="p122-strat-head">👧 我先換成帶分數，再計算。</div>
               <div class="p122-v-formula" style="border-color:#c5e1a5;">
-                <div class="eq-stack" style="font-size:19px;font-weight:900;">
-                  <span class="eq-l eq-line">${App.mixedHTML(2, 3, 10)} <span class="eq-op">＋</span> ${App.fracHTML(14, 10)}</span>
+                <div class="eq-steps" style="font-size:19px;font-weight:900;">
+                  <span></span>
+                  <span class="eq-r eq-line">${App.mixedHTML(2, 3, 10)} <span class="eq-op">＋</span> ${App.fracHTML(14, 10)}</span>
+
                   <span class="eq-m eq-op">＝</span>
                   <span class="eq-r eq-line">${App.mixedHTML(2, 3, 10)} <span class="eq-op">＋</span> ${App.mixedHTML(1, 4, 10)}</span>
 
                   ${state.expanded ? `
-                    <span></span>
                     <span class="eq-m eq-op">＝</span>
                     <span class="eq-r eq-line">${App.mixedHTML(3, 7, 10)}</span>
                   ` : ''}

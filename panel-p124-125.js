@@ -1056,17 +1056,18 @@
 
       const eqRows = !state.isCut
         ? `
-          <span class="eq-l"><span class="c-whole">1</span> <span class="eq-op">－</span> ${fracHTML(3, 12)}</span>
+          <span></span>
+          <span class="eq-r eq-line"><span class="c-whole">1</span> <span class="eq-op">－</span> ${fracHTML(3, 12)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r">？</span>
+          <span class="eq-r eq-line">？</span>
         `
         : `
-          <span class="eq-l"><span class="c-whole">1</span> <span class="eq-op">－</span> ${fracHTML(usedCount, 12)}</span>
+          <span></span>
+          <span class="eq-r eq-line"><span class="c-whole">1</span> <span class="eq-op">－</span> ${fracHTML(usedCount, 12)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r">${fracHTML('<span class="c-den">12</span>', '<span class="c-den">12</span>')} <span class="eq-op">－</span> ${fracHTML(usedCount, 12)}</span>
-          <span class="eq-l"></span>
+          <span class="eq-r eq-line">${fracHTML('<span class="c-den">12</span>', '<span class="c-den">12</span>')} <span class="eq-op">－</span> ${fracHTML(usedCount, 12)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r p124-final">${fracHTML(`<span class="c-rem">${remCount}</span>`, 12)}</span>
+          <span class="eq-r eq-line p124-final">${fracHTML(`<span class="c-rem">${remCount}</span>`, 12)}</span>
         `;
 
       sectionEl.innerHTML = `
@@ -1093,7 +1094,7 @@
           </div>
 
           <div class="p124-v-formula">
-            <div class="eq-stack p124-eq-stack">${eqRows}</div>
+            <div class="eq-steps p124-eq-stack">${eqRows}</div>
 
             ${
               state.isCut && usedCount === 3
@@ -1331,35 +1332,36 @@
 
       const leftRows = !state.borrowed && dedW === 0 && dedP === 0
         ? `
-          <span class="eq-l"><span class="p124-whole-num">4</span> <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
+          <span></span>
+          <span class="eq-r eq-line"><span class="p124-whole-num">4</span> <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r">？</span>
+          <span class="eq-r eq-line">？</span>
         `
         : `
-          <span class="eq-l"><span class="p124-whole-num">4</span> <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
+          <span></span>
+          <span class="eq-r eq-line"><span class="p124-whole-num">4</span> <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r">${fracHTML(24, 6)} <span class="eq-op">－</span> ${fracHTML(11, 6)}</span>
-          <span class="eq-l"></span>
+          <span class="eq-r eq-line">${fracHTML(24, 6)} <span class="eq-op">－</span> ${fracHTML(11, 6)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r">${fracHTML(13, 6)}</span>
-          <span class="eq-l"></span>
+          <span class="eq-r eq-line">${fracHTML(13, 6)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r p124-final">${mixedHTML(2, 1, 6)}</span>
+          <span class="eq-r eq-line p124-final">${mixedHTML(2, 1, 6)}</span>
         `;
 
       const rightRows = !state.borrowed
         ? `
-          <span class="eq-l"><span class="p124-whole-num">4</span> <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
+          <span></span>
+          <span class="eq-r eq-line"><span class="p124-whole-num">4</span> <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r">？</span>
+          <span class="eq-r eq-line">？</span>
         `
         : `
-          <span class="eq-l"><span class="p124-whole-num">4</span> <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
+          <span></span>
+          <span class="eq-r eq-line"><span class="p124-whole-num">4</span> <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r">${mixedHTML('<span class="c-whole">3</span>', '<span class="c-den">6</span>', '<span class="c-den">6</span>')} <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
-          <span class="eq-l"></span>
+          <span class="eq-r eq-line">${mixedHTML('<span class="c-whole">3</span>', '<span class="c-den">6</span>', '<span class="c-den">6</span>')} <span class="eq-op">－</span> ${mixedHTML(1, 5, 6)}</span>
           <span class="eq-m eq-op">＝</span>
-          <span class="eq-r p124-final">${mixedHTML(2, 1, 6)}</span>
+          <span class="eq-r eq-line p124-final">${mixedHTML(2, 1, 6)}</span>
         `;
 
       return `
@@ -1401,14 +1403,14 @@
           <div class="tb-box">
             <div class="p124-strat-bubble">👦 把 4 和 ${mixedHTML(1, 5, 6)} 都換成假分數再計算。</div>
             <div class="p124-steps-box">
-              <div class="eq-stack p124-eq-stack">${leftRows}</div>
+              <div class="eq-steps p124-eq-stack">${leftRows}</div>
             </div>
           </div>
 
           <div class="tb-box">
             <div class="p124-strat-bubble">👧 借 1 法：4 分成 3 和 1，把 1 換成 ${fracHTML(6, 6)}（寫成 ${mixedHTML(3, 6, 6)}）再減。</div>
             <div class="p124-steps-box">
-              <div class="eq-stack p124-eq-stack">${rightRows}</div>
+              <div class="eq-steps p124-eq-stack">${rightRows}</div>
             </div>
           </div>
         </div>
@@ -1861,48 +1863,51 @@
       const leftRows =
         effStep === 0
           ? `
-            <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
+            <span></span>
+            <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
             <span class="eq-m eq-op">＝</span>
-            <span class="eq-r">？</span>
+            <span class="eq-r eq-line">？</span>
           `
           : effStep === 1
             ? `
-              <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
+              <span></span>
+              <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r">${fracHTML(83, 16)} <span class="eq-op">－</span> ${fracHTML(39, 16)}</span>
+              <span class="eq-r eq-line">${fracHTML(83, 16)} <span class="eq-op">－</span> ${fracHTML(39, 16)}</span>
             `
             : `
-              <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
+              <span></span>
+              <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r">${fracHTML(83, 16)} <span class="eq-op">－</span> ${fracHTML(39, 16)}</span>
-              <span class="eq-l"></span>
+              <span class="eq-r eq-line">${fracHTML(83, 16)} <span class="eq-op">－</span> ${fracHTML(39, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r">${fracHTML(44, 16)}</span>
-              <span class="eq-l"></span>
+              <span class="eq-r eq-line">${fracHTML(44, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r p124-final">${mixedHTML(2, 12, 16)}</span>
+              <span class="eq-r eq-line p124-final">${mixedHTML(2, 12, 16)}</span>
             `;
 
       const rightRows =
         effStep === 0
           ? `
-            <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
+            <span></span>
+            <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
             <span class="eq-m eq-op">＝</span>
-            <span class="eq-r">？</span>
+            <span class="eq-r eq-line">？</span>
           `
           : effStep === 1
             ? `
-              <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
+              <span></span>
+              <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r">${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
+              <span class="eq-r eq-line">${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
             `
             : `
-              <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
+              <span></span>
+              <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r">${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
-              <span class="eq-l"></span>
+              <span class="eq-r eq-line">${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')} <span class="eq-op">－</span> ${mixedHTML(2, 7, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r p124-final">${mixedHTML(2, 12, 16)}</span>
+              <span class="eq-r eq-line p124-final">${mixedHTML(2, 12, 16)}</span>
             `;
 
       return `
@@ -1924,14 +1929,14 @@
           <div class="tb-box">
             <div class="p124-strat-bubble">👦 把 ${mixedHTML(5, 3, 16)} 和 ${mixedHTML(2, 7, 16)} 都換成假分數來計算。</div>
             <div class="p124-steps-box">
-              <div class="eq-stack p124-eq-stack">${leftRows}</div>
+              <div class="eq-steps p124-eq-stack">${leftRows}</div>
             </div>
           </div>
 
           <div class="tb-box">
             <div class="p124-strat-bubble">👧 借 1 退位：整數 5 拿 1 換成 ${fracHTML(16, 16)}，寫成 ${mixedHTML(4, 19, 16)} 來減。</div>
             <div class="p124-steps-box">
-              <div class="eq-stack p124-eq-stack">${rightRows}</div>
+              <div class="eq-steps p124-eq-stack">${rightRows}</div>
             </div>
           </div>
         </div>
@@ -1979,23 +1984,25 @@
       const rows =
         s === 0
           ? `
-            <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
+            <span></span>
+            <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
             <span class="eq-m eq-op">＝</span>
-            <span class="eq-r">？</span>
+            <span class="eq-r eq-line">？</span>
           `
           : s === 1
             ? `
-              <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
+              <span></span>
+              <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r">${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
+              <span class="eq-r eq-line">${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
             `
             : `
-              <span class="eq-l">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
+              <span></span>
+              <span class="eq-r eq-line">${mixedHTML(5, 3, 16)} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r">${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
-              <span class="eq-l"></span>
+              <span class="eq-r eq-line">${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')} <span class="eq-op">－</span> ${mixedHTML(4, 9, 16)}</span>
               <span class="eq-m eq-op">＝</span>
-              <span class="eq-r p124-final">${fracHTML(10, 16)}</span>
+              <span class="eq-r eq-line p124-final">${fracHTML(10, 16)}</span>
             `;
 
       return `
@@ -2014,7 +2021,7 @@
 
         <div class="tb-box">
           <div class="p124-steps-box">
-            <div class="eq-stack p124-eq-stack">${rows}</div>
+            <div class="eq-steps p124-eq-stack">${rows}</div>
           </div>
         </div>
 
