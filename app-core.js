@@ -31,6 +31,15 @@
       "p125_brain",
       "a3_quiz",
     ],
+    4: [
+      "p126_q1_1",
+      "p126_q1_2",
+      "p127_q2",
+      "p128_q3",
+      "p128_q4",
+      "p128_lit",
+      "a4_quiz",
+    ],
   };
 
   const TAB_ACTIVITY = {};
@@ -40,7 +49,7 @@
     });
   });
 
-  const TAB_ORDER = [...ACT_TABS[1], ...ACT_TABS[2], ...ACT_TABS[3]];
+  const TAB_ORDER = [...ACT_TABS[1], ...ACT_TABS[2], ...ACT_TABS[3], ...ACT_TABS[4]];
 
   const state = {
     initialized: false,
@@ -52,6 +61,7 @@
       1: "p116_q1_1",
       2: "p119_q1_1",
       3: "p122_add",
+      4: "p126_q1_1",
     },
   };
 
@@ -498,6 +508,64 @@
               <span class="eq-op">＝</span>
               ${mixedHTML('<span class="c-whole">4</span>', '<span class="c-rem">19</span>', '<span class="c-den">16</span>')}
             </span>
+          </div>
+        </article>
+      </div>
+
+      <div class="cheat-section-title">📕 活動 4｜分數的整數倍（P.126–128）</div>
+      <div class="cheat-a2-grid">
+        <article class="cheat-a2-card">
+          <h3>① 分數 × 整數</h3>
+          <p class="cheat-a2-rule">
+            <span class="c-rem">分子</span> × <span class="c-whole">整數</span> 放分子，<span class="c-den">分母</span>不變，不是把分母也乘起來。
+          </p>
+          <div class="cheat-a2-ex">
+            <div class="eq-steps">
+              <span></span>
+              <span class="eq-r eq-line">${fracHTML('<span class="c-rem">7</span>', '<span class="c-den">5</span>')} <span class="eq-op">×</span> <span class="c-whole">6</span></span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line">${fracHTML('<span class="c-rem">7</span> × <span class="c-whole">6</span>', '<span class="c-den">5</span>')}</span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line">${fracHTML(42, '<span class="c-den">5</span>')}</span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line">${mixedHTML(8, 2, '<span class="c-den">5</span>')}</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cheat-a2-card">
+          <h3>② 帶分數 × 整數（先換假分數）</h3>
+          <p class="cheat-a2-rule">先換成假分數，再將<span class="c-rem">分子</span> × <span class="c-whole">整數</span>，<span class="c-den">分母</span>不變。</p>
+          <div class="cheat-a2-ex">
+            <div class="eq-steps">
+              <span></span>
+              <span class="eq-r eq-line">${mixedHTML('<span class="c-whole">1</span>', '<span class="c-rem">1</span>', '<span class="c-den">5</span>')} <span class="eq-op">×</span> <span class="c-whole">3</span></span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line">${fracHTML(6, '<span class="c-den">5</span>')} <span class="eq-op">×</span> <span class="c-whole">3</span></span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line">${fracHTML(18, '<span class="c-den">5</span>')}</span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line">${mixedHTML(3, 3, '<span class="c-den">5</span>')}</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cheat-a2-card">
+          <h3>③ 帶分數 × 整數（分開乘防漏乘）</h3>
+          <p class="cheat-a2-rule">
+            <span class="c-whole">整數</span>和<span class="c-rem">真分數</span>兩部分都要乘，才不會漏掉其中一邊。
+          </p>
+          <div class="cheat-a2-ex">
+            <div class="eq-steps">
+              <span></span>
+              <span class="eq-r eq-line">${mixedHTML('<span class="c-whole">1</span>', '<span class="c-rem">1</span>', '<span class="c-den">5</span>')} <span class="eq-op">×</span> <span class="c-whole">3</span></span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line"><span class="c-whole">1</span> <span class="eq-op">×</span> 3 <span class="eq-op">＋</span> ${fracHTML('<span class="c-rem">1</span>', '<span class="c-den">5</span>')} <span class="eq-op">×</span> 3</span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line">3 <span class="eq-op">＋</span> ${fracHTML(3, '<span class="c-den">5</span>')}</span>
+              <span class="eq-m eq-op">＝</span>
+              <span class="eq-r eq-line">${mixedHTML(3, 3, '<span class="c-den">5</span>')}</span>
+            </div>
           </div>
         </article>
       </div>

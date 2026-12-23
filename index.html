@@ -8,7 +8,7 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>分數｜P.116–125</title>
+    <title>分數｜P.116–128</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -22,7 +22,7 @@
         <div class="hdr-top">
           <div class="brand">
             <span class="brand-badge">9</span>
-            <span>分數｜P.116–125</span>
+            <span>分數｜P.116–128</span>
           </div>
 
           <div class="act-switch" role="tablist" aria-label="活動切換">
@@ -55,6 +55,16 @@
               aria-selected="false"
             >
               活動 3｜P.122–125
+            </button>
+            <button
+              id="actBtn4"
+              class="act-switch-btn"
+              type="button"
+              role="tab"
+              data-act-btn="4"
+              aria-selected="false"
+            >
+              活動 4｜P.126–128
             </button>
           </div>
 
@@ -145,6 +155,28 @@
           <button class="tab-btn hidden-act" type="button" role="tab" data-act="3" aria-selected="false" data-tab="a3_quiz">
             🏆 活動3 挑戰
           </button>
+
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="4" aria-selected="false" data-tab="p126_q1_1">
+            P.126 ①(1) 披薩整數倍
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="4" aria-selected="false" data-tab="p126_q1_2">
+            P.126 ①(2) 果汁與做做看
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="4" aria-selected="false" data-tab="p127_q2">
+            P.127 ② 假分數整數倍
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="4" aria-selected="false" data-tab="p128_q3">
+            P.128 ③ 蔬果汁帶分數倍
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="4" aria-selected="false" data-tab="p128_q4">
+            P.128 ④ 綁箱子繩子
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="4" aria-selected="false" data-tab="p128_lit">
+            P.128 素養吧 果醬
+          </button>
+          <button class="tab-btn hidden-act" type="button" role="tab" data-act="4" aria-selected="false" data-tab="a4_quiz">
+            🏆 活動4 挑戰
+          </button>
         </nav>
       </header>
 
@@ -174,6 +206,14 @@
         <section id="panel-p125_q7" class="panel" role="tabpanel" aria-label="P.125 ⑦ 帶分數退位減"></section>
         <section id="panel-p125_brain" class="panel" role="tabpanel" aria-label="P.125 動動腦金字塔"></section>
         <section id="panel-a3_quiz" class="panel" role="tabpanel" aria-label="🏆 活動3 挑戰"></section>
+
+        <section id="panel-p126_q1_1" class="panel" role="tabpanel" aria-label="P.126 ①(1) 披薩整數倍"></section>
+        <section id="panel-p126_q1_2" class="panel" role="tabpanel" aria-label="P.126 ①(2) 果汁與做做看"></section>
+        <section id="panel-p127_q2" class="panel" role="tabpanel" aria-label="P.127 ② 假分數整數倍"></section>
+        <section id="panel-p128_q3" class="panel" role="tabpanel" aria-label="P.128 ③ 蔬果汁帶分數倍"></section>
+        <section id="panel-p128_q4" class="panel" role="tabpanel" aria-label="P.128 ④ 綁箱子繩子"></section>
+        <section id="panel-p128_lit" class="panel" role="tabpanel" aria-label="P.128 素養吧 果醬"></section>
+        <section id="panel-a4_quiz" class="panel" role="tabpanel" aria-label="🏆 活動4 挑戰"></section>
       </main>
     </div>
 
@@ -210,6 +250,8 @@
     <script src="panel-p121-quiz.js"></script>
     <script src="panel-p122-123.js"></script>
     <script src="panel-p124-125.js"></script>
+    <script src="panel-p126-127.js"></script>
+    <script src="panel-p128-quiz.js"></script>
     <script>
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
